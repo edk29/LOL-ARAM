@@ -5120,12 +5120,13 @@
       };
 
       const SITUATIONAL_POOL_BY_TONE = {
-        ad:      ['ldr', 'mortal_reminder', 'bt', 'ga', 'shieldbow', 'edge_of_night', 'maw', 'deaths_dance', 'seryldas', 'rfc'],
-        ap:      ['rabadons', 'void_staff', 'cryptbloom', 'zhonyas', 'banshees', 'morello', 'shadowflame', 'cosmic_drive', 'liandrys', 'rylais'],
-        bruiser: ['steraks', 'deaths_dance', 'maw', 'spirit_visage', 'jaksho', 'black_cleaver', 'ga', 'zhonyas', 'liandrys', 'kaenic'],
-        tank:    ['jaksho', 'kaenic', 'thornmail', 'frozen_heart', 'randuins', 'spirit_visage', 'warmogs', 'unending_despair', 'fimbulwinter', 'deadmans'],
-        hybrid:  ['terminus', 'wits_end', 'jaksho', 'bt', 'zhonyas', 'mortal_reminder', 'shieldbow', 'rabadons', 'ga', 'bork'],
-        support: ['mikaels', 'redemption', 'locket', 'shurelyas', 'staff_water', 'ardent', 'morello', 'zhonyas', 'frozen_heart', 'kaenic']
+        ad:         ['ldr', 'mortal_reminder', 'bt', 'ga', 'shieldbow', 'edge_of_night', 'maw', 'deaths_dance', 'seryldas', 'rfc'],
+        ap:         ['rabadons', 'void_staff', 'cryptbloom', 'zhonyas', 'banshees', 'morello', 'shadowflame', 'cosmic_drive', 'liandrys', 'rylais'],
+        bruiser:    ['steraks', 'deaths_dance', 'maw', 'spirit_visage', 'jaksho', 'black_cleaver', 'ga', 'randuins', 'kaenic', 'thornmail', 'sundered_sky', 'shojin'],
+        ap_bruiser: ['liandrys', 'riftmaker', 'zhonyas', 'banshees', 'jaksho', 'spirit_visage', 'kaenic', 'cosmic_drive', 'morello', 'cryptbloom', 'rylais', 'thornmail'],
+        tank:       ['jaksho', 'kaenic', 'thornmail', 'frozen_heart', 'randuins', 'spirit_visage', 'warmogs', 'unending_despair', 'fimbulwinter', 'deadmans'],
+        hybrid:     ['terminus', 'wits_end', 'jaksho', 'bt', 'zhonyas', 'mortal_reminder', 'shieldbow', 'rabadons', 'ga', 'bork'],
+        support:    ['mikaels', 'redemption', 'locket', 'shurelyas', 'staff_water', 'ardent', 'morello', 'zhonyas', 'frozen_heart', 'kaenic']
       };
 
       const EXTRA_COUNTERS_BY_TONE = {
@@ -5146,6 +5147,12 @@
           { trigger: 'vs Heavy Burst / Assassins', item: 'deaths_dance', reason: 'Prevents instant burst deaths and buys crucial time to turn fights.' },
           { trigger: 'vs Heavy Magic Poke / CC', item: 'maw', reason: 'Absorbs lethal magic combos and keeps you healthy through poke.' },
           { trigger: 'vs Heavy Armor / Tank Frontline', item: 'black_cleaver', reason: 'Massive %Armor Penetration shreds stacked tanks and bruisers.' }
+        ],
+        ap_bruiser: [
+          { trigger: 'vs Heavy Healing / Drain', item: 'morello', reason: 'Applies Grievous Wounds to slash enemy healing & lifesteal in fights.' },
+          { trigger: 'vs Heavy Burst / Assassins', item: 'zhonyas', reason: 'Prevents instant burst deaths and buys crucial time to turn fights.' },
+          { trigger: 'vs Heavy Magic Poke / CC', item: 'kaenic', reason: 'Absorbs lethal magic combos and keeps you healthy through poke.' },
+          { trigger: 'vs Heavy Magic Resist', item: 'cryptbloom', reason: 'Cuts through Magic Resist while healing your team on takedowns.' }
         ],
         tank: [
           { trigger: 'vs Heavy Healing / Drain', item: 'thornmail', reason: 'Applies Grievous Wounds to slash enemy healing & lifesteal in fights.' },
@@ -5235,7 +5242,81 @@
         return isAram ? (ARAM_REPLACE_MAP[id] || 'deaths_dance') : (SR_REPLACE_MAP[id] || 'dorans_blade');
       }
 
+      // Champions that do not use Mana (Energy / Fury / Health / Resourceless) — never recommend Mana/Tear items
+      const MANALESS_CHAMPS = new Set([
+        'Aatrox', 'Akali', 'Ambessa', "Bel'Veth", 'Briar', 'Dr. Mundo', 'Garen', 'Gnar',
+        'Katarina', 'Kennen', 'Kled', 'Lee Sin', 'Mordekaiser', "Rek'Sai", 'Renekton',
+        'Rengar', 'Riven', 'Rumble', 'Sett', 'Shen', 'Shyvana', 'Tryndamere', 'Viego',
+        'Vladimir', 'Yasuo', 'Yone', 'Zac', 'Zed'
+      ]);
+
+      const MANA_ITEM_FALLBACKS = {
+        blackfire: ['liandrys', 'riftmaker', 'cosmic_drive', 'shadowflame', 'zhonyas', 'banshees'],
+        ludens: ['stormsurge', 'shadowflame', 'rocketbelt', 'zhonyas', 'banshees', 'cosmic_drive'],
+        malignance: ['stormsurge', 'shadowflame', 'liandrys', 'zhonyas', 'rocketbelt', 'cosmic_drive'],
+        seraphs: ['zhonyas', 'banshees', 'riftmaker', 'cosmic_drive', 'shadowflame', 'liandrys'],
+        rod_of_ages: ['riftmaker', 'cosmic_drive', 'liandrys', 'zhonyas', 'banshees', 'rylais'],
+        fimbulwinter: ['spirit_visage', 'warmogs', 'unending_despair', 'jaksho', 'kaenic', 'thornmail', 'randuins', 'deadmans'],
+        frozen_heart: ['randuins', 'thornmail', 'deadmans', 'jaksho', 'unending_despair', 'kaenic', 'warmogs'],
+        muramana: ['eclipse', 'shojin', 'deaths_dance', 'sundered_sky', 'black_cleaver', 'edge_of_night']
+      };
+
+      // Riot shop mutually exclusive Unique Item Groups (cannot purchase two items from the same group)
+      const MUTEX_ITEM_GROUPS = [
+        ['ldr', 'mortal_reminder', 'seryldas', 'black_cleaver', 'terminus'],
+        ['void_staff', 'cryptbloom', 'terminus'],
+        ['maw', 'steraks', 'shieldbow', 'seraphs'],
+        ['sunfire', 'hollow_radiance'],
+        ['ravenous_hydra', 'titanic_hydra', 'profane_hydra', 'stridebreaker'],
+        ['muramana', 'seraphs', 'fimbulwinter'],
+        ['bloodsong', 'celestial_opposition', 'dream_maker', 'zazzaks', 'solstice_sleigh']
+      ];
+
+      const SUPP_QUEST_ITEM_SET = new Set(['bloodsong', 'celestial_opposition', 'dream_maker', 'zazzaks', 'solstice_sleigh']);
+
+      function conflictsWithMutex(candidateId, existingList) {
+        for (const group of MUTEX_ITEM_GROUPS) {
+          if (group.includes(candidateId)) {
+            if (existingList.some((id) => id !== candidateId && group.includes(id))) return true;
+          }
+        }
+        return false;
+      }
+
+      function sanitizeItemForChamp(rawId, champ, isAram, existingList = []) {
+        const id = sanitizeItemForMode(rawId, isAram);
+        if (MANALESS_CHAMPS.has(champ.name) && MANA_ITEM_FALLBACKS[id]) {
+          for (const alt of MANA_ITEM_FALLBACKS[id]) {
+            if (ITEMS[alt] && isItemLegalInMode(alt, isAram) && !existingList.includes(alt) && !conflictsWithMutex(alt, existingList)) {
+              return alt;
+            }
+          }
+          return null;
+        }
+        return id;
+      }
+
+      function isApStatItem(id) {
+        return /Ability Power/i.test((ITEMS[id]?.stats || []).join(' '));
+      }
+
+      function isAdStatItem(id) {
+        return id === 'steraks' || /Attack Damage|Lethality/i.test((ITEMS[id]?.stats || []).join(' '));
+      }
+
       function enrichBuildDepth(entry, champ, tone, isAram, activeLane = null) {
+        // 0) Detect effective stat pool key (separate AP Bruiser/Half-Tank from AD Bruiser, and pure AP/AD hybrid builds)
+        const rawCore = entry.core || [];
+        const rawCoreAp = rawCore.filter(isApStatItem).length;
+        const rawCoreAd = rawCore.filter(isAdStatItem).length;
+        let poolKey = tone;
+        if (tone === 'bruiser' && (rawCoreAp > rawCoreAd || (rawCoreAp >= 1 && rawCoreAd === 0))) {
+          poolKey = 'ap_bruiser';
+        } else if (tone === 'hybrid') {
+          if (rawCoreAp >= 2 && rawCoreAd === 0) poolKey = 'ap';
+          else if (rawCoreAd >= 2 && rawCoreAp === 0) poolKey = 'bruiser';
+        }
+
         // 1) Ensure 2 Boots choices (Primary + Smart Alt), except Cassiopeia
         let boots = [...(entry.boots || ['ionian'])];
         if (champ.name === 'Cassiopeia') {
@@ -5248,35 +5329,62 @@
           if (altBoot && altBoot !== primaryBoot && ITEMS[altBoot]) boots.push(altBoot);
         }
 
-        // 1b) Sanitize starter & core strictly for current mode (SR Map 11 vs ARAM Map 12)
+        // 1b) Sanitize starter strictly for current mode & SR lane (Map 11 vs Map 12)
         let starter = [...new Set((entry.starter || []).map((id) => sanitizeItemForMode(id, isAram)).filter((id) => ITEMS[id]))];
-        if (!isAram && activeLane === 'SUP' && starter.includes('world_atlas')) {
-          const sq = getSupportQuestItem(champ, tone);
-          if (sq && !starter.includes(sq)) starter = ['world_atlas', sq];
-        }
-        const core = [];
-        for (const rawId of (entry.core || [])) {
-          const id = sanitizeItemForMode(rawId, isAram);
-          if (ITEMS[id] && !core.includes(id)) core.push(id);
-        }
-        // Backfill core to 3 if deduplication shrank it
-        const backfillPool = SITUATIONAL_POOL_BY_TONE[tone] || SITUATIONAL_POOL_BY_TONE.hybrid;
-        for (const rawId of backfillPool) {
-          if (core.length >= 3) break;
-          const id = sanitizeItemForMode(rawId, isAram);
-          if (ITEMS[id] && !core.includes(id) && isItemLegalInMode(id, isAram)) core.push(id);
+        if (!isAram) {
+          if (activeLane === 'SUP') {
+            const sq = getSupportQuestItem(champ, tone);
+            starter = sq ? ['world_atlas', sq] : ['world_atlas'];
+          } else {
+            starter = starter.filter((id) => id !== 'world_atlas' && !SUPP_QUEST_ITEM_SET.has(id));
+            if (activeLane === 'JGL') {
+              if (!starter.includes('jungle_pet')) starter = ['jungle_pet'];
+            } else {
+              starter = starter.filter((id) => id !== 'jungle_pet');
+              if (!starter.length) {
+                starter = [tone === 'tank' ? 'dorans_shield' : (poolKey === 'ap' || poolKey === 'ap_bruiser' || tone === 'support' ? 'dorans_ring' : 'dorans_blade')];
+              }
+            }
+          }
         }
 
-        // 2) Ensure 5 distinct mode-legal Situational / Late-Game items (with mode-exclusive items featured!)
+        // 1c) Build 3 distinct, mode-legal, non-mana-wasted, non-mutually-exclusive Core items
+        const core = [];
+        for (const rawId of rawCore) {
+          const id = sanitizeItemForChamp(rawId, champ, isAram, core);
+          if (id && ITEMS[id] && isItemLegalInMode(id, isAram) && !core.includes(id) && !conflictsWithMutex(id, core)) {
+            core.push(id);
+          }
+        }
+        // Backfill core to 3 if deduplication / mutex resolution shrank it
+        const backfillPool = SITUATIONAL_POOL_BY_TONE[poolKey] || SITUATIONAL_POOL_BY_TONE.hybrid;
+        for (const rawId of [...(entry.situational || []), ...backfillPool]) {
+          if (core.length >= 3) break;
+          const id = sanitizeItemForChamp(rawId, champ, isAram, core);
+          if (id && ITEMS[id] && isItemLegalInMode(id, isAram) && !core.includes(id) && !conflictsWithMutex(id, core)) {
+            core.push(id);
+          }
+        }
+
+        // 2) Ensure 5 distinct mode-legal, non-conflicting Situational / Late-Game items
         const used = new Set([...core, ...boots]);
         const sit = [];
         const addSit = (rawId) => {
-          const id = sanitizeItemForMode(rawId, isAram);
-          if (ITEMS[id] && isItemLegalInMode(id, isAram) && !used.has(id) && !sit.includes(id)) sit.push(id);
+          const id = sanitizeItemForChamp(rawId, champ, isAram, [...core, ...sit]);
+          if (
+            id &&
+            ITEMS[id] &&
+            isItemLegalInMode(id, isAram) &&
+            !used.has(id) &&
+            !sit.includes(id) &&
+            !conflictsWithMutex(id, core)
+          ) {
+            sit.push(id);
+          }
         };
         // Feature mode-exclusive items naturally where they shine
         if (isAram) {
-          if (tone === 'tank' || champ.archKey === 'juggernaut') addSit('atmas_reckoning');
+          if (tone === 'tank' || (champ.archKey === 'juggernaut' && poolKey !== 'ap_bruiser' && poolKey !== 'ap')) addSit('atmas_reckoning');
           if (tone === 'ad' && (core.includes('opportunity') || core.includes('youmuus') || core.includes('profane_hydra') || champ.archKey === 'ad_assassin_mid' || champ.archKey === 'ad_assassin_jgl' || champ.archKey === 'assassin_sup')) {
             addSit('spectral_cutlass');
           }
@@ -5298,14 +5406,14 @@
         const counters = [];
         const usedCtItems = new Set();
         const addCt = (ct) => {
-          const legalItem = sanitizeItemForMode(ct.item, isAram);
-          if (ITEMS[legalItem] && isItemLegalInMode(legalItem, isAram) && !usedCtItems.has(legalItem)) {
+          const legalItem = sanitizeItemForChamp(ct.item, champ, isAram, [...usedCtItems]);
+          if (legalItem && ITEMS[legalItem] && isItemLegalInMode(legalItem, isAram) && !usedCtItems.has(legalItem)) {
             counters.push({ ...ct, item: legalItem });
             usedCtItems.add(legalItem);
           }
         };
         for (const ct of (entry.counters || [])) addCt(ct);
-        const ctPool = EXTRA_COUNTERS_BY_TONE[tone] || EXTRA_COUNTERS_BY_TONE.hybrid;
+        const ctPool = EXTRA_COUNTERS_BY_TONE[poolKey] || EXTRA_COUNTERS_BY_TONE.hybrid;
         for (const ct of ctPool) {
           if (counters.length >= 4) break;
           addCt(ct);
@@ -8866,7 +8974,7 @@
         const coreSet = new Set(newCore);
         const newSit = [];
         for (const id of [...(build.core || []), ...(build.situational || [])]) {
-          if (!coreSet.has(id) && ITEMS[id] && isItemLegalInMode(id, true) && !newSit.includes(id)) {
+          if (!coreSet.has(id) && ITEMS[id] && isItemLegalInMode(id, true) && !newSit.includes(id) && !conflictsWithMutex(id, newCore)) {
             newSit.push(id);
           }
           if (newSit.length >= 5) break;
