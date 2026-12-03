@@ -5283,8 +5283,40 @@
         return false;
       }
 
+      // Pure Ranged champions (excluding melee-form shifters Jayce/Gnar/Elise/Nidalee and 350-range juggernaut Urgot)
+      // Avoid melee-range AoE Hydra items and melee-dive Lethality items (Profane Hydra, Spectral Cutlass, Ravenous Hydra, Bastionbreaker)
+      const RANGED_PURE_CHAMPS = new Set([
+        'Ahri', 'Akshan', 'Anivia', 'Annie', 'Aphelios', 'Ashe', 'Aurelion Sol', 'Aurora', 'Azir', 'Bard',
+        'Brand', 'Caitlyn', 'Cassiopeia', 'Corki', 'Draven', 'Ezreal', 'Fiddlesticks', 'Graves',
+        'Heimerdinger', 'Hwei', 'Ivern', 'Janna', 'Jhin', 'Jinx', "Kai'Sa", 'Kalista', 'Karma', 'Karthus',
+        'Kayle', 'Kennen', 'Kindred', "Kog'Maw", 'LeBlanc', 'Lissandra', 'Lucian', 'Lulu', 'Lux',
+        'Malzahar', 'Mel', 'Milio', 'Miss Fortune', 'Morgana', 'Nami', 'Neeko', 'Orianna', 'Quinn',
+        'Renata Glasc', 'Ryze', 'Samira', 'Senna', 'Seraphine', 'Sivir', 'Smolder', 'Sona', 'Soraka',
+        'Swain', 'Syndra', 'Taliyah', 'Teemo', 'Thresh', 'Tristana', 'Twisted Fate', 'Twitch', 'Varus',
+        'Vayne', 'Veigar', "Vel'Koz", 'Vex', 'Viktor', 'Vladimir', 'Xayah', 'Xerath', 'Yuumi', 'Yunara',
+        'Zeri', 'Ziggs', 'Zilean', 'Zoe', 'Zyra'
+      ]);
+
+      const RANGED_MELEE_ITEM_FALLBACKS = {
+        profane_hydra:    ['collector', 'youmuus', 'edge_of_night', 'opportunity', 'ldr', 'bt'],
+        spectral_cutlass: ['youmuus', 'collector', 'edge_of_night', 'opportunity', 'bt', 'rfc'],
+        ravenous_hydra:   ['bork', 'shieldbow', 'bt', 'edge_of_night', 'kraken', 'rfc'],
+        bastionbreaker:   ['edge_of_night', 'collector', 'youmuus', 'opportunity', 'ldr', 'bt']
+      };
+
       function sanitizeItemForChamp(rawId, champ, isAram, existingList = []) {
-        const id = sanitizeItemForMode(rawId, isAram);
+        let id = sanitizeItemForMode(rawId, isAram);
+        if (RANGED_PURE_CHAMPS.has(champ.name) && RANGED_MELEE_ITEM_FALLBACKS[id]) {
+          let swapped = null;
+          for (const alt of RANGED_MELEE_ITEM_FALLBACKS[id]) {
+            if (ITEMS[alt] && isItemLegalInMode(alt, isAram) && !existingList.includes(alt) && !conflictsWithMutex(alt, existingList)) {
+              swapped = alt;
+              break;
+            }
+          }
+          if (!swapped) return null;
+          id = swapped;
+        }
         if (MANALESS_CHAMPS.has(champ.name) && MANA_ITEM_FALLBACKS[id]) {
           for (const alt of MANA_ITEM_FALLBACKS[id]) {
             if (ITEMS[alt] && isItemLegalInMode(alt, isAram) && !existingList.includes(alt) && !conflictsWithMutex(alt, existingList)) {
@@ -8055,7 +8087,9 @@
             ? ['cosmic_drive', 'shadowflame', 'rabadons']
             : ['shadowflame', 'rabadons', 'cosmic_drive'];
         } else if (isLethBuild) {
-          picks = ['spectral_cutlass', 'youmuus', 'collector'];
+          picks = RANGED_PURE_CHAMPS.has(champ.name)
+            ? ['collector', 'youmuus', 'edge_of_night']
+            : ['spectral_cutlass', 'youmuus', 'collector'];
         } else if (isOnHitBuild) {
           picks = canAP ? ['bork', 'kraken', 'nashors'] : ['bork', 'kraken', 'wits_end'];
         } else if (isCritBuild) {
