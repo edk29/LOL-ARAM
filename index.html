@@ -275,12 +275,12 @@
     /* Hero Search Area */
     .hx-hero {
       text-align: center;
-      margin-bottom: 24px;
+      margin-bottom: 14px;
     }
 
     .hx-hero h1 {
-      margin: 0 0 8px;
-      font-size: clamp(25px, 3.6vw, 35px);
+      margin: 0 0 6px;
+      font-size: clamp(23px, 3.2vw, 31px);
       font-weight: 700;
       letter-spacing: -0.025em;
       color: var(--hx-gold-bright);
@@ -288,9 +288,9 @@
     }
 
     .hx-hero-desc {
-      margin: 0 auto 20px;
-      max-width: 620px;
-      font-size: 15.5px;
+      margin: 0 auto 12px;
+      max-width: 680px;
+      font-size: 14.5px;
       color: var(--hx-text-secondary);
     }
 
@@ -555,13 +555,58 @@
       background: rgba(10, 200, 185, 0.2);
     }
 
+    .hx-quick-chips-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      max-width: 100%;
+    }
+
     .hx-quick-chips {
       display: flex;
       align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
+      justify-content: flex-start;
+      flex-wrap: nowrap;
       gap: 6px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      padding: 2px 30px 4px;
+      width: 100%;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 28px, #000 calc(100% - 28px), transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0%, #000 28px, #000 calc(100% - 28px), transparent 100%);
     }
+    .hx-quick-chips::-webkit-scrollbar { display: none; }
+    .hx-quick-chips .hx-champ-chip {
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .hx-quick-scroll-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 3;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid rgba(200, 170, 110, 0.35);
+      background: rgba(10, 17, 30, 0.9);
+      color: var(--hx-gold-bright);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 14px;
+      line-height: 1;
+      transition: all 140ms ease;
+    }
+    .hx-quick-scroll-btn:hover {
+      background: rgba(200, 170, 110, 0.22);
+      border-color: var(--hx-gold-bright);
+    }
+    .hx-quick-scroll-btn.is-left { left: 0; }
+    .hx-quick-scroll-btn.is-right { right: 0; }
 
     .hx-full-roster-box {
       margin-top: 12px;
@@ -2798,6 +2843,39 @@
       color: var(--hx-text-secondary);
     }
 
+    .hx-shard-pills {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .hx-shard-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      font-family: var(--hx-font-mono);
+      background: rgba(10, 17, 30, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--hx-text-primary);
+      white-space: nowrap;
+    }
+
+    .hx-shard-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .hx-shard-pill.is-as .hx-shard-dot { background: #fbbf24; box-shadow: 0 0 6px rgba(251, 191, 36, 0.7); }
+    .hx-shard-pill.is-af .hx-shard-dot { background: #c084fc; box-shadow: 0 0 6px rgba(192, 132, 252, 0.7); }
+    .hx-shard-pill.is-ah .hx-shard-dot { background: #38bdf8; box-shadow: 0 0 6px rgba(56, 189, 248, 0.7); }
+    .hx-shard-pill.is-hp .hx-shard-dot { background: #34d399; box-shadow: 0 0 6px rgba(52, 211, 153, 0.7); }
+
     .hx-spell-skill-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -3337,9 +3415,14 @@
     }
     .hx-update-btn.has-update {
       color: #fef08a;
-      border-color: rgba(251, 191, 36, 0.65);
-      background: rgba(251, 191, 36, 0.16);
-      box-shadow: 0 0 12px rgba(251, 191, 36, 0.22);
+      border-color: rgba(251, 191, 36, 0.72);
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.22), rgba(200, 170, 110, 0.14));
+      box-shadow: 0 0 14px rgba(251, 191, 36, 0.28);
+      animation: hxSoftUpdateGlow 2.4s infinite ease-in-out;
+    }
+    @keyframes hxSoftUpdateGlow {
+      0%, 100% { box-shadow: 0 0 10px rgba(251, 191, 36, 0.22); border-color: rgba(251, 191, 36, 0.58); }
+      50% { box-shadow: 0 0 18px rgba(251, 191, 36, 0.44); border-color: rgba(254, 240, 138, 0.9); }
     }
     .hx-update-dot {
       width: 7px;
@@ -3747,7 +3830,11 @@
 
         <div class="hx-roster-controls">
           <div id="laneBar" class="hx-lane-bar"></div>
-          <div id="quickChips" class="hx-quick-chips" aria-label="Quick champion picks"></div>
+          <div class="hx-quick-chips-wrap">
+            <button type="button" id="quickScrollLeft" class="hx-quick-scroll-btn is-left" aria-label="Scroll left">‹</button>
+            <div id="quickChips" class="hx-quick-chips" aria-label="Quick champion picks"></div>
+            <button type="button" id="quickScrollRight" class="hx-quick-scroll-btn is-right" aria-label="Scroll right">›</button>
+          </div>
           <div id="fullRosterBox" class="hx-full-roster-box hx-glass-soft" style="display:none;">
             <div id="alphaBar" class="hx-alpha-bar"></div>
             <div id="fullRosterGrid" class="hx-roster-grid"></div>
@@ -4361,7 +4448,7 @@
               { id: 'no_mana_no_problem', grade: 'S STRONG', why: 'Turns Malignance/Luden’s mana into huge free AP.' },
               { id: 'blue_barrier', grade: 'A SOLID', why: 'Every spell cast gives a protective mana-scaling shield.' }
             ],
-            tips: ['Eureka and Wooglet’s Witchcap are instant-pick Prismatic cards for almost every burst mage.', 'Take Dark Harvest + Presence of Mind to snowball endlessly on the bridge.']
+            tips: ['Eureka and Wooglet’s Witchcap are instant-pick Prismatic cards for almost every burst mage.', 'Prioritize AP/Haste Augment cards and Guardian’s Orb sustain to control every bridge skirmish.']
           }
         },
         dot_battlemage: {
@@ -5519,7 +5606,7 @@
         Sett: [{"profile": "tank_heartsteel", "tag": "TRUE DMG W", "short": "Heartsteel Math-W", "label": "Mathematically Correct W Nuke", "desc": "Max Bonus HP + AD scales Haymaker true damage above 2500+ in one punch", "sr": {"core": ["heartsteel", "steraks", "black_cleaver"]}, "aram": {"core": ["heartsteel", "steraks", "warmogs"]}}, {"profile": "full_ad_lethality", "tag": "FULL AD", "short": "Lethality Dunk", "label": "Full AD Backline Slam", "desc": "Stridebreaker + Hubris + Serylda’s obliterates squishy comps on R impact", "sr": {"core": ["stridebreaker", "eclipse", "seryldas"]}, "aram": {"core": ["hubris", "profane_hydra", "steraks"]}}],
         Pantheon: [{"profile": "ad_half_tank", "tag": "BRUISER", "short": "Sundered Cleaver", "label": "Frontline Bruiser Pantheon", "desc": "Eclipse + Sundered Sky + Black Cleaver shreds armor and survives deep dives", "sr": {"core": ["eclipse", "sundered_sky", "black_cleaver"]}, "aram": {"core": ["eclipse", "sundered_sky", "steraks"]}}, {"profile": "ad_onhit", "tag": "W ONE-SHOT", "short": "BoRK Empowered-W", "label": "Empowered-W On-Hit One-Shot", "desc": "Blade of the Ruined King triggers 3 instant on-hits on Empowered W to delete anyone", "sr": {"core": ["bork", "eclipse", "black_cleaver"]}, "aram": {"core": ["bork", "sundered_sky", "seryldas"]}}],
         Gangplank: [{"profile": "full_ad_lethality", "tag": "LETHALITY", "short": "Lethality Barrels", "label": "Armor-Shred Barrel Nuke", "desc": "Trinity + Opportunity + Collector spikes earlier on squishy teams", "sr": {"core": ["trinity", "opportunity", "collector"]}, "aram": {"core": ["hubris", "collector", "ie"]}}, {"profile": "ap_burn_dot", "tag": "AP ULT", "short": "AP Cannon Barrage", "label": "Full AP Global Ult Nuke", "desc": "Malignance + Liandry’s + Rabadon’s turns Cannon Barrage into a team-wiping orbital strike + massive W heals", "sr": {"core": ["malignance", "liandrys", "rabadons"]}, "aram": {"core": ["malignance", "liandrys", "rabadons"]}}],
-        "Master Yi": [{"profile": "full_ad_lethality", "tag": "ALPHA NUKE", "short": "Lethality Alpha", "label": "Full Crit/Lethality One-Shot Yi", "desc": "Hail of Blades + Collector + Infinity Edge deletes squishies inside one Alpha Strike", "sr": {"core": ["collector", "ie", "ldr"]}, "aram": {"core": ["hubris", "collector", "ie"]}}, {"profile": "bruiser_survivability", "tag": "BRUISER YI", "short": "Tanky Terminus Yi", "label": "Anti-Burst Terminus Bruiser", "desc": "BoRK + Guinsoo’s + Death’s Dance/Wit’s End survives heavy CC burst comps", "sr": {"core": ["bork", "guinsoo", "deaths_dance"]}, "aram": {"core": ["bork", "terminus", "deaths_dance"]}}],
+        "Master Yi": [{"profile": "full_ad_lethality", "tag": "ALPHA NUKE", "short": "Lethality Alpha", "label": "Full Crit/Lethality One-Shot Yi", "desc": "Collector + Infinity Edge crit-lethality burst deletes squishies inside one Alpha Strike", "sr": {"core": ["collector", "ie", "ldr"]}, "aram": {"core": ["hubris", "collector", "ie"]}}, {"profile": "bruiser_survivability", "tag": "BRUISER YI", "short": "Tanky Terminus Yi", "label": "Anti-Burst Terminus Bruiser", "desc": "BoRK + Guinsoo’s + Death’s Dance/Wit’s End survives heavy CC burst comps", "sr": {"core": ["bork", "guinsoo", "deaths_dance"]}, "aram": {"core": ["bork", "terminus", "deaths_dance"]}}],
         Viego: [{"profile": "full_ad_crit", "tag": "CRIT RESET", "short": "Full Crit Viego", "label": "Crit Collector Reset Carry", "desc": "Kraken + Collector + Infinity Edge snowballs instant possession chains", "sr": {"core": ["kraken", "collector", "ie"]}, "aram": {"core": ["collector", "ie", "shieldbow"]}}, {"profile": "ad_half_tank", "tag": "BRUISER", "short": "Sundered Bruiser", "label": "Frontline Sundered Sky Viego", "desc": "Trinity + Sundered Sky + Sterak’s lets you initiate and survive until first reset", "sr": {"core": ["trinity", "sundered_sky", "steraks"]}, "aram": {"core": ["sundered_sky", "steraks", "deaths_dance"]}}],
         "Jarvan IV": [{"profile": "full_ad_lethality", "tag": "ONE-SHOT", "short": "Lethality EQ-R", "label": "Full Lethality Cataclysm Burst", "desc": "Eclipse + Hubris + Serylda’s pops immobile carries trapped inside R", "sr": {"core": ["eclipse", "opportunity", "seryldas"]}, "aram": {"core": ["hubris", "profane_hydra", "seryldas"]}}, {"profile": "tank_heartsteel", "tag": "FULL TANK", "short": "Fimbulwinter Tank", "label": "Unkillable Engage Warden", "desc": "Fimbulwinter + Frozen Heart + Kaenic shields through every EQ engage", "sr": {"core": ["eclipse", "frozen_heart", "kaenic"]}, "aram": {"core": ["fimbulwinter", "unending_despair", "kaenic"]}}],
         Warwick: [{"profile": "full_ap_burst", "tag": "AP CHOMP", "short": "AP Q-Chomp", "label": "Full AP Lich Bane Chomp", "desc": "Lich Bane + Nashor’s + Shadowflame turns Q bite into a 1000+ magic nuke & full heal", "sr": {"core": ["lich_bane", "nashors", "shadowflame"]}, "aram": {"core": ["lich_bane", "shadowflame", "rabadons"]}}, {"profile": "tank_heartsteel", "tag": "DRAIN TANK", "short": "Spirit Visage Tank", "label": "Unkillable Drain-Tank Wolf", "desc": "Stridebreaker + Spirit Visage + Unending Despair heals endlessly below 50% HP", "sr": {"core": ["stridebreaker", "spirit_visage", "jaksho"]}, "aram": {"core": ["heartsteel", "spirit_visage", "unending_despair"]}}],
@@ -5672,46 +5759,46 @@
 
       const EXTRA_COUNTERS_BY_TONE = {
         ad: [
-          { trigger: 'vs Heavy Healing / Drain', item: 'mortal_reminder', reason: 'Applies Grievous Wounds to slash enemy healing & lifesteal in fights.' },
-          { trigger: 'vs Heavy Armor / Tank Frontline', item: 'ldr', reason: 'Massive %Armor Penetration shreds stacked tanks and bruisers.' },
-          { trigger: 'vs Heavy Burst / Assassins', item: 'ga', reason: 'Prevents instant burst deaths and buys crucial time to turn fights.' },
-          { trigger: 'vs Heavy Magic Poke / CC', item: 'maw', reason: 'Absorbs lethal magic combos and keeps you healthy through poke.' }
+          { trigger: 'vs Heavy Healing / Drain', triggerZh: '對面高回復／吸血多', item: 'mortal_reminder', reason: 'Applies Grievous Wounds to slash enemy healing & lifesteal in fights.', reasonZh: '附加重創效果，大幅壓制敵方治療、吸血與回血坦克續戰力。' },
+          { trigger: 'vs Heavy Armor / Tank Frontline', triggerZh: '對面高物防／多坦克', item: 'ldr', reason: 'Massive %Armor Penetration shreds stacked tanks and bruisers.', reasonZh: '提供高額百分比物理穿透，快速貫穿高物防前排。' },
+          { trigger: 'vs Heavy Burst / Assassins', triggerZh: '對面高爆發／多刺客', item: 'ga', reason: 'Revive passive prevents instant burst deaths and buys crucial time to turn fights.', reasonZh: '復活被動可防止被刺客第一時間秒殺，爭取關鍵反打空間。' },
+          { trigger: 'vs Heavy Magic Burst', triggerZh: '對面高魔法爆發', item: 'maw', reason: 'Lifeline magic shield and Omnivamp absorb lethal AP burst so you can counter-fight.', reasonZh: '命脈魔法護盾與全能吸血能吃下致命魔攻爆發，殘血反打續戰。' }
         ],
         ap: [
-          { trigger: 'vs Heavy Healing / Drain', item: 'morello', reason: 'Applies Grievous Wounds to slash enemy healing & lifesteal in fights.' },
-          { trigger: 'vs Heavy Magic Resist', item: 'void_staff', reason: 'Cuts through Magic Resist so your spells keep hitting hard late game.' },
-          { trigger: 'vs Heavy Burst / Assassins', item: 'zhonyas', reason: 'Prevents instant burst deaths and buys crucial time to turn fights.' },
-          { trigger: 'vs Heavy Magic Poke / CC', item: 'banshees', reason: 'Absorbs lethal magic combos and keeps you healthy through poke.' }
+          { trigger: 'vs Heavy Healing / Drain', triggerZh: '對面高回復／吸血多', item: 'morello', reason: 'Applies Grievous Wounds to slash enemy healing & lifesteal in fights.', reasonZh: '附加重創效果，大幅壓制敵方治療、吸血與回血坦克續戰力。' },
+          { trigger: 'vs Heavy Magic Resist', triggerZh: '對面高魔防前排', item: 'void_staff', reason: 'Cuts through Magic Resist so your spells keep hitting hard late game.', reasonZh: '大幅穿透敵方魔法防禦，確保中後期技能傷害不打折扣。' },
+          { trigger: 'vs Heavy Burst / Assassins', triggerZh: '對面高爆發／多刺客', item: 'zhonyas', reason: 'Stasis active dodges lethal burst and buys time for your cooldowns and team.', reasonZh: '凝滯主動可完美規避致命爆發，為技能冷卻與隊友支援爭取時間。' },
+          { trigger: 'vs Pick / Magic Engage & CC', triggerZh: '對面先手強開／魔法爆發', item: 'banshees', reason: 'Grants a Spell Shield that blocks a key enemy engage or CC spell while adding AP and Magic Resist.', reasonZh: '提供法術護盾直接無效敵方關鍵先手或控場技能，並兼顧高額魔攻與魔防。' }
         ],
         bruiser: [
-          { trigger: 'vs Heavy Healing / Drain', item: 'thornmail', reason: 'Applies Grievous Wounds to slash enemy healing & lifesteal in fights.' },
-          { trigger: 'vs Heavy Burst / Assassins', item: 'deaths_dance', reason: 'Prevents instant burst deaths and buys crucial time to turn fights.' },
-          { trigger: 'vs Heavy Magic Poke / CC', item: 'maw', reason: 'Absorbs lethal magic combos and keeps you healthy through poke.' },
-          { trigger: 'vs Heavy Armor / Tank Frontline', item: 'black_cleaver', reason: 'Massive %Armor Penetration shreds stacked tanks and bruisers.' }
+          { trigger: 'vs Heavy Healing / Drain', triggerZh: '對面高回復／吸血多', item: 'thornmail', reason: 'Applies Grievous Wounds when struck to cripple enemy lifesteal and healing.', reasonZh: '受擊時反彈並附加重創，大幅壓制敵方吸血與回血續戰力。' },
+          { trigger: 'vs Heavy Burst / Assassins', triggerZh: '對面高爆發／多刺客', item: 'deaths_dance', reason: 'Delays burst damage into a bleed that clears on takedowns to keep you alive in brawls.', reasonZh: '將瞬間爆發轉為流血延緩傷害，擊殺或助攻即可清除流血並回復生命。' },
+          { trigger: 'vs Heavy Magic Burst', triggerZh: '對面高魔法爆發', item: 'maw', reason: 'Lifeline magic shield and Omnivamp absorb lethal AP burst so you can counter-fight.', reasonZh: '命脈魔法護盾與全能吸血能吃下致命魔攻爆發，殘血反打續戰。' },
+          { trigger: 'vs Heavy Armor / Tank Frontline', triggerZh: '對面高物防／多坦克', item: 'black_cleaver', reason: 'Stacks up to 30% Armor shred for both you and your physical-damage teammates.', reasonZh: '疊滿可削弱目標 30% 物理防禦，同時放大自己與物理隊友的集火輸出。' }
         ],
         ap_bruiser: [
-          { trigger: 'vs Heavy Healing / Drain', item: 'morello', reason: 'Applies Grievous Wounds to slash enemy healing & lifesteal in fights.' },
-          { trigger: 'vs Heavy Burst / Assassins', item: 'zhonyas', reason: 'Prevents instant burst deaths and buys crucial time to turn fights.' },
-          { trigger: 'vs Heavy Magic Poke / CC', item: 'kaenic', reason: 'Absorbs lethal magic combos and keeps you healthy through poke.' },
-          { trigger: 'vs Heavy Magic Resist', item: 'cryptbloom', reason: 'Cuts through Magic Resist while healing your team on takedowns.' }
+          { trigger: 'vs Heavy Healing / Drain', triggerZh: '對面高回復／吸血多', item: 'morello', reason: 'Applies Grievous Wounds to slash enemy healing & lifesteal in fights.', reasonZh: '附加重創效果，大幅壓制敵方治療、吸血與回血坦克續戰力。' },
+          { trigger: 'vs Heavy Burst / Assassins', triggerZh: '對面高爆發／多刺客', item: 'zhonyas', reason: 'Stasis active dodges lethal burst and buys time for your cooldowns and team.', reasonZh: '凝滯主動可完美規避致命爆發，為技能冷卻與隊友支援爭取時間。' },
+          { trigger: 'vs Heavy Magic Poke / AP', triggerZh: '對面強法術消耗／多法師', item: 'kaenic', reason: 'Massive Magic Resist plus a regenerating out-of-combat magic shield neutralizes AP poke.', reasonZh: '高額魔防搭配脫戰自動生成的魔法護盾，徹底化解敵方法師遠程消耗。' },
+          { trigger: 'vs Heavy Magic Resist', triggerZh: '對面高魔防前排', item: 'cryptbloom', reason: 'Cuts through Magic Resist while healing your team on takedowns.', reasonZh: '提供百分比魔穿與技能加速，擊殺或助攻時還能為隊友綻放範圍治療。' }
         ],
         tank: [
-          { trigger: 'vs Heavy Healing / Drain', item: 'thornmail', reason: 'Applies Grievous Wounds to slash enemy healing & lifesteal in fights.' },
-          { trigger: 'vs Crit / Attack-Speed Carries', item: 'randuins', reason: 'Slashes incoming critical strike damage and enemy attack speed.' },
-          { trigger: 'vs Heavy Magic Poke / CC', item: 'kaenic', reason: 'Absorbs lethal magic combos and keeps you healthy through poke.' },
-          { trigger: 'vs Heavy Burst / Assassins', item: 'jaksho', reason: 'Prevents instant burst deaths and buys crucial time to turn fights.' }
+          { trigger: 'vs Heavy Healing / Drain', triggerZh: '對面高回復／吸血多', item: 'thornmail', reason: 'Applies Grievous Wounds when struck to cripple enemy lifesteal and healing.', reasonZh: '受擊時反彈並附加重創，大幅壓制敵方吸血與回血續戰力。' },
+          { trigger: 'vs Crit / Attack-Speed Carries', triggerZh: '對面暴擊射手', item: 'randuins', reason: 'Cuts incoming Critical Strike damage by 30% and slows nearby enemies with its active.', reasonZh: '直接降低 30% 所受暴擊傷害，主動範圍緩速更能徹底壓制暴擊射手。' },
+          { trigger: 'vs Heavy Magic Poke / AP', triggerZh: '對面強法術消耗／多法師', item: 'kaenic', reason: 'Massive Magic Resist plus a regenerating out-of-combat magic shield neutralizes AP poke.', reasonZh: '高額魔防搭配脫戰自動生成的魔法護盾，徹底化解敵方法師遠程消耗。' },
+          { trigger: 'vs Mixed Damage / Long Fights', triggerZh: '對面雙傷混出／持久團戰', item: 'jaksho', reason: 'Ramps bonus Armor and Magic Resist during extended fights to make you an unkillable frontline.', reasonZh: '持續作戰 5 秒後大幅放大雙防加成，面對物理與魔法混合陣容最能扛住前排。' }
         ],
         hybrid: [
-          { trigger: 'vs Heavy Healing / Drain', item: 'mortal_reminder', reason: 'Applies Grievous Wounds to slash enemy healing & lifesteal in fights.' },
-          { trigger: 'vs Heavy Magic Poke / CC', item: 'wits_end', reason: 'Absorbs lethal magic combos and keeps you healthy through poke.' },
-          { trigger: 'vs Heavy Burst / Assassins', item: 'zhonyas', reason: 'Prevents instant burst deaths and buys crucial time to turn fights.' },
-          { trigger: 'vs Heavy Armor / Tank Frontline', item: 'terminus', reason: 'Massive %Armor Penetration shreds stacked tanks and bruisers.' }
+          { trigger: 'vs Heavy Healing / Drain', triggerZh: '對面高回復／吸血多', item: 'mortal_reminder', reason: 'Applies Grievous Wounds to slash enemy healing & lifesteal in fights.', reasonZh: '附加重創效果，大幅壓制敵方治療、吸血與回血坦克續戰力。' },
+          { trigger: 'vs Magic Damage & Heavy CC', triggerZh: '對面魔法傷害＋多控場', item: 'wits_end', reason: 'Combines Attack Speed, Magic Resist, and 20% Tenacity to shred through magic-heavy CC comps.', reasonZh: '同時提供攻速、魔防與 20% 韌性，面對多魔傷控場陣容仍能流暢走砍輸出。' },
+          { trigger: 'vs Heavy Burst / Assassins', triggerZh: '對面高爆發／多刺客', item: 'zhonyas', reason: 'Stasis active dodges lethal burst and buys time for your cooldowns and team.', reasonZh: '凝滯主動可完美規避致命爆發，為技能冷卻與隊友支援爭取時間。' },
+          { trigger: 'vs Heavy Armor / Tank Frontline', triggerZh: '對面高物防／多坦克', item: 'terminus', reason: 'Stacks hybrid Armor/Magic Penetration and bonus resists on every auto-attack.', reasonZh: '普攻交替疊加雙穿透與雙防，打坦同時大幅提升持續對拚坦度。' }
         ],
         support: [
-          { trigger: 'vs Heavy Healing / Drain', item: 'morello', reason: 'Applies Grievous Wounds to slash enemy healing & lifesteal in fights.' },
-          { trigger: 'vs Heavy CC / Pick Comps', item: 'mikaels', reason: 'Instantly cleanses key crowd control off an ally and heals them while granting HP, Haste & Heal/Shield Power.' },
-          { trigger: 'vs Heavy Burst / Assassins', item: 'locket', reason: 'Prevents instant burst deaths and buys crucial time to turn fights.' },
-          { trigger: 'vs Crit / Attack-Speed Carries', item: 'frozen_heart', reason: 'Slashes incoming critical strike damage and enemy attack speed.' }
+          { trigger: 'vs Heavy Healing / Drain', triggerZh: '對面高回復／吸血多', item: 'morello', reason: 'Applies Grievous Wounds to slash enemy healing & lifesteal in fights.', reasonZh: '附加重創效果，大幅壓制敵方治療、吸血與回血坦克續戰力。' },
+          { trigger: 'vs Heavy CC / Pick Comps', triggerZh: '對面強控場／抓人陣容', item: 'mikaels', reason: 'Instantly cleanses key crowd control off an ally and heals them while granting HP, Haste & Heal/Shield Power.', reasonZh: '主動立即解除友軍關鍵控場並回復生命，同時提供生命、技能加速與治療護盾強度。' },
+          { trigger: 'vs Heavy Burst / Assassins', triggerZh: '對面高爆發／多刺客', item: 'locket', reason: 'AoE shield active absorbs teamfight wombo-combos and protects your backline from dive.', reasonZh: '主動為周圍友軍提供群體護盾，有效擋下敵方刺客進場與團戰一波爆發。' },
+          { trigger: 'vs Attack-Speed Carries', triggerZh: '對面高攻速射手／普攻角', item: 'frozen_heart', reason: 'Winter’s Caress aura cuts nearby enemy Attack Speed by 20% while granting Armor and Ability Haste.', reasonZh: '寒冬之撫光環直接降低周圍敵人 20% 攻速，同時提供高額物防與技能加速。' }
         ]
       };
 
@@ -5877,6 +5964,277 @@
         return id === 'steraks' || /Attack Damage|Lethality/i.test((ITEMS[id]?.stats || []).join(' '));
       }
 
+      // Reconcile build title, short pill, description, and tips with actual resolved items
+      // so bespoke champion cores & mode/manaless/ranged sanitation never leave stale item references.
+      const BUILD_COPY_ITEM_RULES = [
+        { id: 'ludens', re: /\bluden(?:'s|’s)?\b/i },
+        { id: 'malignance', re: /\bmalignance\b/i },
+        { id: 'blackfire', re: /\bblackfire\b/i },
+        { id: 'liandrys', re: /\bliandry(?:'s|’s)?\b/i },
+        { id: 'shadowflame', re: /\bshadowflame\b/i },
+        { id: 'stormsurge', re: /\bstormsurge\b/i },
+        { id: 'lich_bane', re: /\blich bane\b/i },
+        { id: 'nashors', re: /\bnashor(?:'s|’s)?\b/i },
+        { id: 'riftmaker', re: /\briftmaker\b/i },
+        { id: 'rod_of_ages', re: /\brod of ages\b|\broa\b/i },
+        { id: 'seraphs', re: /\bseraph(?:'s|’s)?\b|\barchangel/i },
+        { id: 'zhonyas', re: /\bzhonya(?:'s|’s)?\b/i },
+        { id: 'rabadons', re: /\brabadon(?:'s|’s)?\b|\bdeathcap\b/i },
+        { id: 'horizon', re: /\bhorizon focus\b/i },
+        { id: 'cosmic_drive', re: /\bcosmic drive\b/i },
+        { id: 'rylais', re: /\brylai(?:'s|’s)?\b/i },
+        { id: 'hubris', re: /\bhubris\b/i },
+        { id: 'youmuus', re: /\byoumuu(?:'s|’s)?\b/i },
+        { id: 'opportunity', re: /\bopportunity\b/i },
+        { id: 'profane_hydra', re: /\bprofane hydra\b|\bprofane\b/i },
+        { id: 'eclipse', re: /\beclipse\b/i },
+        { id: 'sundered_sky', re: /\bsundered sky\b/i },
+        { id: 'shojin', re: /\bshojin\b/i },
+        { id: 'trinity', re: /\btrinity force\b|\btriforce\b/i },
+        { id: 'stridebreaker', re: /\bstridebreaker\b/i },
+        { id: 'black_cleaver', re: /\bblack cleaver\b/i },
+        { id: 'bork', re: /\bblade of the ruined king\b|\bbork\b/i },
+        { id: 'kraken', re: /\bkraken slayer\b|\bkraken\b/i },
+        { id: 'guinsoo', re: /\bguinsoo(?:'s|’s)?\b|\brageblade\b/i },
+        { id: 'ie', re: /\binfinity edge\b/i },
+        { id: 'collector', re: /\bcollector\b/i },
+        { id: 'yuntal', re: /\byun tal\b/i },
+        { id: 'er', re: /\bessence reaver\b/i },
+        { id: 'muramana', re: /\bmanamune\b|\bmuramana\b/i },
+        { id: 'heartsteel', re: /\bheartsteel\b/i },
+        { id: 'sunfire', re: /\bsunfire\b/i },
+        { id: 'jaksho', re: /\bjak'?sho\b|\bjak’sho\b/i },
+        { id: 'unending_despair', re: /\bunending despair\b/i },
+        { id: 'warmogs', re: /\bwarmog(?:'s|’s)?\b/i },
+        { id: 'fimbulwinter', re: /\bfimbulwinter\b/i },
+        { id: 'moonstone', re: /\bmoonstone\b/i },
+        { id: 'ardent', re: /\bardent censer\b/i },
+        { id: 'shurelyas', re: /\bshurelya(?:'s|’s)?\b/i },
+        { id: 'locket', re: /\blocket\b/i },
+        { id: 'zekes', re: /\bzeke(?:'s|’s)?\b/i },
+        { id: 'seryldas', re: /\bserylda(?:'s|’s)?\b/i },
+        { id: 'ldr', re: /\blord dominik(?:'s|’s)?\b|\bldr\b/i },
+        { id: 'bt', re: /\bbloodthirster\b/i },
+        { id: 'ravenous_hydra', re: /\bravenous hydra\b/i },
+        { id: 'steraks', re: /\bsterak(?:'s|’s)?\b/i },
+        { id: 'deaths_dance', re: /\bdeath(?:'s|’s)? dance\b/i },
+        { id: 'thornmail', re: /\bthornmail\b/i },
+        { id: 'iceborn', re: /\biceborn\b/i },
+        { id: 'frozen_heart', re: /\bfrozen heart\b/i },
+        { id: 'rocketbelt', re: /\brocketbelt\b|\bprotobelt\b/i },
+        { id: 'spectral_cutlass', re: /\bspectral cutlass\b/i },
+        { id: 'bastionbreaker', re: /\bbastionbreaker\b/i },
+        { id: 'void_staff', re: /\bvoid staff\b/i },
+        { id: 'sorcerers', re: /\bsorcerer(?:'s|’s)? shoes\b/i },
+      ];
+
+      function shortEnItemName(id) {
+        const raw = ITEMS[id]?.name || id;
+        return raw
+          .replace(/’s Companion$|'s Companion$/i, '')
+          .replace(/’s Torment$|'s Torment$/i, '’s')
+          .replace(/’s Deathcap$|'s Deathcap$/i, '’s')
+          .replace(/’s Hourglass$|'s Hourglass$/i, '’s')
+          .replace(/’s Embrace$|'s Embrace$/i, '’s')
+          .replace(/’s Ghostblade$|'s Ghostblade$/i, '’s')
+          .replace(/’s Grudge$|'s Grudge$/i, '’s')
+          .replace(/’s Rageblade$|'s Rageblade$/i, '’s')
+          .replace(/’s Crystal Scepter$|'s Crystal Scepter$/i, '’s')
+          .replace(/’s Tooth$|'s Tooth$/i, '’s')
+          .replace(/’s Regards$|'s Regards$/i, '’s')
+          .replace(/’s Armor$|'s Armor$/i, '’s')
+          .replace(/^Spear of /i, '')
+          .replace(/^Blade of the Ruined King$/i, 'BoRK')
+          .replace(/^Locket of the Iron Solari$/i, 'Locket')
+          .replace(/^Zeke’s Convergence$|^Zeke's Convergence$/i, 'Zeke’s')
+          .replace(/^Hextech Rocketbelt$/i, 'Rocketbelt')
+          .replace(/^Sunfire Aegis$/i, 'Sunfire')
+          .replace(/^Jak’Sho, The Protean$|^Jak'Sho, The Protean$/i, 'Jak’Sho')
+          .replace(/^Blackfire Torch$/i, 'Blackfire')
+          .replace(/^Moonstone Renewer$/i, 'Moonstone')
+          .replace(/^Echoes of Helia$/i, 'Helia');
+      }
+
+      function zhItemName(id) {
+        return (typeof ZH_TW !== 'undefined' && ZH_TW.items && ZH_TW.items[id]?.name) || ITEMS[id]?.name || id;
+      }
+
+      function enItemName(id) {
+        return ITEMS[id]?.name || id;
+      }
+
+      function registerZhString(enText, zhText) {
+        if (typeof ZH_TW !== 'undefined' && ZH_TW.strings && enText && zhText && !ZH_TW.strings[enText]) {
+          ZH_TW.strings[enText] = zhText;
+        }
+      }
+
+      function findMissingItemInText(text, allowedSet, skipEnemyCounter = false) {
+        if (!text) return null;
+        if (skipEnemyCounter && /\b(enemy|against|vs\.?|into|answer to|poke down)\b[^.;]*\b(heartsteel|warmog|tank|armor)/i.test(text)) {
+          return null;
+        }
+        for (const rule of BUILD_COPY_ITEM_RULES) {
+          if (rule.re.test(text) && !allowedSet.has(rule.id)) return rule.id;
+        }
+        return null;
+      }
+
+      const SHORT_ZH_ITEM = {
+        ludens: '盧登', malignance: '惡意', blackfire: '黑焰', liandrys: '黎安卓',
+        shadowflame: '黯影', stormsurge: '雷霆', lich_bane: '巫妖', nashors: '納什',
+        riftmaker: '峽谷', rod_of_ages: '時光', seraphs: '熾天使', zhonyas: '沙漏',
+        rabadons: '死帽', horizon: '視界', cosmic_drive: '星河', rylais: '冰杖',
+        youmuus: '妖夢', opportunity: '機會', profane_hydra: '褻瀆', eclipse: '星蝕',
+        sundered_sky: '破天', shojin: '精進', trinity: '三項', stridebreaker: '步履',
+        black_cleaver: '黑切', bork: '殞落', kraken: '海妖', guinsoo: '鬼索',
+        ie: '無盡', collector: '收藏家', yuntal: '雲陶', er: '奪魄', muramana: '魔劍',
+        heartsteel: '雄心', sunfire: '日炎', jaksho: '賈克修', unending_despair: '絕望',
+        warmogs: '好戰', fimbulwinter: '芬布爾', moonstone: '月石', ardent: '熾灼',
+        shurelyas: '舒瑞亞', locket: '日輪', zekes: '錫柯', seryldas: '席利妲',
+        ldr: '多明', mortal_reminder: '致死', bt: '嗜血', ravenous_hydra: '狂怒',
+        steraks: '血手', deaths_dance: '死舞', thornmail: '荊棘', iceborn: '冰拳',
+        frozen_heart: '冰心', rocketbelt: '火箭', spectral_cutlass: '彎刀',
+        bastionbreaker: '破壘', void_staff: '虛空', cryptbloom: '死墓',
+        shieldbow: '盾弓', rfc: '火炮', phantom_dancer: '幻影', runaans: '颶風',
+        navori: '那歐', terminus: '臨界點', wits_end: '末刃', kaenic: '凱尼克',
+        spirit_visage: '振奮', randuins: '蘭頓', hollow_radiance: '虛偽光彩',
+        staff_water: '流水', redemption: '贖罪', mikaels: '米凱', dawncore: '破曉',
+        banshees: '女妖', morello: '黑魔', edge_of_night: '夜色', axiom_arc: '公理',
+        voltaic: '電壓', hubris: '傲慢', deadmans: '亡靈', force_nature: '自然',
+        abyssal: '深淵', bloodletters: '血書', imperial: '帝王', trailblazer: '開路者',
+        knights_vow: '騎士'
+      };
+
+      function shortZhItemName(id) {
+        return SHORT_ZH_ITEM[id] || zhItemName(id).replace(/之.+$/, '').slice(0, 3);
+      }
+
+      function mentionsAnyCoreItem(text, core) {
+        if (!text) return false;
+        const coreSet = new Set(core);
+        for (const rule of BUILD_COPY_ITEM_RULES) {
+          if (coreSet.has(rule.id) && rule.re.test(text)) return true;
+        }
+        return false;
+      }
+
+      function reconcileBuildCopy(entry, core, boots, starter, sit, poolKey, tone, isAram) {
+        const coreSet = new Set(core);
+        const allItemSet = new Set([...starter, ...boots, ...core, ...sit]);
+        const c0 = core[0];
+        const c1 = core[1] || core[0];
+        const c2 = core[2] || c1;
+        const b0 = boots[0];
+
+        const TONE_SUFFIX = {
+          ap: { en: 'Burst', zh: '爆發流', shortZh: '爆發' },
+          ap_bruiser: { en: 'AP Bruiser', zh: '魔攻半坦流', shortZh: '半坦' },
+          ad: { en: 'Lethality & Burst', zh: '物理輸出流', shortZh: '輸出' },
+          bruiser: { en: 'Skirmish Bruiser', zh: '鬥士團戰流', shortZh: '鬥士' },
+          tank: { en: 'Vanguard Tank', zh: '前排坦克流', shortZh: '坦克' },
+          support: { en: 'Utility Support', zh: '功能輔助流', shortZh: '輔助' },
+          hybrid: { en: 'Core', zh: '核心流', shortZh: '核心' },
+        };
+        const suffix = TONE_SUFFIX[poolKey] || TONE_SUFFIX[tone] || TONE_SUFFIX.hybrid;
+
+        // Derive crisp role flavor keyword from existing styleShort/styleTag for high-clarity pill names
+        const rawStyleCtx = `${entry.styleTag || ''} ${entry.styleShort || ''}`.toLowerCase();
+        const roleFlavor = /burn|dot|雙燒/.test(rawStyleCtx) ? { en: 'Burn', zh: '雙燒' }
+          : /safe|anti-burst|保命|防刺客/.test(rawStyleCtx) ? { en: 'Safe', zh: '保命' }
+          : /cdr|haste|ult|極速|疾速/.test(rawStyleCtx) ? { en: 'Haste', zh: '極速' }
+          : /anti-tank|shred|打坦|破甲/.test(rawStyleCtx) ? { en: 'Anti-Tank', zh: '打坦' }
+          : /heartsteel|疊血/.test(rawStyleCtx) ? { en: 'Stack', zh: '疊血' }
+          : /anti-ad|armor|反傷/.test(rawStyleCtx) ? { en: 'Anti-AD', zh: '反傷' }
+          : /shield|heal|enchanter|護盾|奶/.test(rawStyleCtx) ? { en: 'Support', zh: '護盾' }
+          : /drain|lifesteal|吸血/.test(rawStyleCtx) ? { en: 'Drain', zh: '續戰' }
+          : /crit|暴擊/.test(rawStyleCtx) ? { en: 'Crit', zh: '暴擊' }
+          : /on-hit|onhit|特效/.test(rawStyleCtx) ? { en: 'On-Hit', zh: '特效' }
+          : /lethality|sniper|致命|穿甲|狙擊/.test(rawStyleCtx) ? { en: 'Lethality', zh: '穿甲' }
+          : { en: suffix.en.split(' ')[0], zh: suffix.shortZh };
+
+        // 1) Reconcile build.label if it advertises a missing item OR lacks core-item identity
+        let label = entry.label;
+        const labelMissingItem = Boolean(findMissingItemInText(label, coreSet, false));
+        const labelHasCore = mentionsAnyCoreItem(label, core);
+        if ((labelMissingItem || !labelHasCore) && c0 && c1) {
+          const prefix = isAram ? 'ARAM ' : '';
+          const zhPrefix = isAram ? '大混戰 ' : '';
+          if (labelMissingItem) {
+            label = `${prefix}${shortEnItemName(c0)} + ${shortEnItemName(c1)} ${suffix.en}`;
+            const zhLabel = `${zhPrefix}${zhItemName(c0)}＋${zhItemName(c1)}${suffix.zh}`;
+            registerZhString(label, zhLabel);
+          } else {
+            const origZh = (typeof ZH_TW !== 'undefined' && ZH_TW.strings && ZH_TW.strings[label]) || label;
+            label = `${shortEnItemName(c0)} + ${shortEnItemName(c1)} · ${label}`;
+            const zhLabel = `${shortZhItemName(c0)}＋${shortZhItemName(c1)}｜${origZh}`;
+            registerZhString(label, zhLabel);
+          }
+        }
+
+        // 2) Reconcile build.styleShort for instant core-item recognition
+        let styleShort = entry.styleShort;
+        const shortMissingItem = Boolean(findMissingItemInText(styleShort, coreSet, false));
+        const shortHasCore = mentionsAnyCoreItem(styleShort, core);
+        if ((shortMissingItem || !shortHasCore) && c0 && c1) {
+          styleShort = `${shortEnItemName(c0)} + ${shortEnItemName(c1)} ${roleFlavor.en}`;
+          const zhShort = `${shortZhItemName(c0)}·${shortZhItemName(c1)}${roleFlavor.zh}`;
+          registerZhString(styleShort, zhShort);
+        }
+
+        // 3) Reconcile build.desc if it mentions an item absent from the build
+        let desc = entry.desc;
+        if (findMissingItemInText(desc, allItemSet, true) && c0 && c1 && c2) {
+          desc = `${shortEnItemName(c0)} + ${shortEnItemName(c1)} + ${shortEnItemName(c2)} ${suffix.en.toLowerCase()} power spike`;
+          const zhDesc = `以 ${zhItemName(c0)}＋${zhItemName(c1)}＋${zhItemName(c2)} 為核心的${suffix.zh}強勢期`;
+          registerZhString(desc, zhDesc);
+        }
+
+        // 4) Reconcile build.tips so no tip recommends an item absent from the build
+        const rawTips = Array.isArray(entry.tips) ? entry.tips : [];
+        const fallbackPool = [
+          {
+            en: `Rush ${enItemName(c0)} into ${enItemName(c1)} to hit your strongest 2-item ${isAram ? 'bridge teamfight' : 'mid-game objective'} spike.`,
+            zh: `優先做出「${zhItemName(c0)}」銜接「${zhItemName(c1)}」，在兩件套時迎來最強${isAram ? '橋上團戰' : '中期物件團'}強勢期。`
+          },
+          {
+            en: `Pair ${enItemName(c1)} with ${b0 ? enItemName(b0) : enItemName(c2)} and finish ${enItemName(c2)} to maximize your 3-item scaling.`,
+            zh: `搭配「${b0 ? zhItemName(b0) : zhItemName(c2)}」與「${zhItemName(c1)}」，第三件補出「${zhItemName(c2)}」將核心戰力拉滿。`
+          },
+          {
+            en: sit[0]
+              ? `After your ${shortEnItemName(c0)} + ${shortEnItemName(c1)} core, flex into ${enItemName(sit[0])} to answer enemy threats.`
+              : `Play around your ${enItemName(c0)} + ${enItemName(c2)} power spikes before forcing extended fights.`,
+            zh: sit[0]
+              ? `完成「${zhItemName(c0)}＋${zhItemName(c1)}」核心後，視敵方陣容靈活補出「${zhItemName(sit[0])}」擴大勝勢。`
+              : `掌握「${zhItemName(c0)}」與「${zhItemName(c2)}」的裝備節點，再主動開戰收割。`
+          }
+        ];
+        fallbackPool.forEach((f) => registerZhString(f.en, f.zh));
+        registerZhString(
+          'Prioritize AP/Haste Augment cards and Guardian’s Orb sustain to control every bridge skirmish.',
+          '優先挑選魔攻與技能加速類增幅裝置，搭配保衛者寶珠續航掌控每次橋上團戰節奏。'
+        );
+        registerZhString(
+          'Collector + Infinity Edge crit-lethality burst deletes squishies inside one Alpha Strike',
+          '收藏家＋無盡之刃的暴擊穿甲爆發，一發先聲奪人即可瞬間融化脆皮後排。'
+        );
+
+        const ARAM_TRAD_RUNE_RE = /\b(dark harvest|presence of mind|electrocute|conqueror|lethal tempo|press the attack|fleet footwork|arcane comet|summon aery|phase rush|grasp of the undying|aftershock|glacial augment|first strike|hail of blades|ultimate hunter|keystone|runes?)\b/i;
+
+        let fbIdx = 0;
+        const tips = rawTips.map((tip) => {
+          const hasInvalidItem = Boolean(findMissingItemInText(tip, allItemSet, true));
+          const hasAramRune = isAram && ARAM_TRAD_RUNE_RE.test(tip);
+          if (!hasInvalidItem && !hasAramRune) return tip;
+          const pick = fallbackPool[fbIdx % fallbackPool.length];
+          fbIdx++;
+          return pick.en;
+        });
+
+        return { label, styleShort, desc, tips };
+      }
+
       function enrichBuildDepth(entry, champ, tone, isAram, activeLane = null) {
         // 0) Detect effective stat pool key (separate AP Bruiser/Half-Tank from AD Bruiser, and pure AP/AD hybrid builds)
         const rawCore = entry.core || [];
@@ -5888,6 +6246,8 @@
         } else if (tone === 'hybrid') {
           if (rawCoreAp >= 2 && rawCoreAd === 0) poolKey = 'ap';
           else if (rawCoreAd >= 2 && rawCoreAp === 0) poolKey = 'bruiser';
+        } else if (tone === 'tank' && rawCoreAp >= 2 && rawCoreAd === 0) {
+          poolKey = 'ap';
         }
 
         // 1) Ensure 2 Boots choices (Primary + Smart Alt), except Cassiopeia
@@ -5956,6 +6316,7 @@
           }
         };
         // Feature mode-exclusive items naturally where they shine
+        const wantsMejais = !isAram && tone === 'ap' && (champ.archKey === 'ap_assassin' || champ.archKey === 'burst_mage');
         if (isAram) {
           if (tone === 'tank' || (champ.archKey === 'juggernaut' && poolKey !== 'ap_bruiser' && poolKey !== 'ap')) addSit('atmas_reckoning');
           if (tone === 'ad' && (core.includes('opportunity') || core.includes('youmuus') || core.includes('profane_hydra') || champ.archKey === 'ad_assassin_mid' || champ.archKey === 'ad_assassin_jgl' || champ.archKey === 'assassin_sup')) {
@@ -5965,11 +6326,20 @@
           if (tone === 'ad' && (champ.archKey === 'ad_assassin_mid' || champ.archKey === 'ad_assassin_jgl' || champ.archKey === 'assassin_sup')) {
             addSit('bastionbreaker');
           }
-          if (tone === 'ap' && (champ.archKey === 'ap_assassin' || champ.archKey === 'burst_mage')) {
-            addSit('mejais');
-          }
         }
-        for (const rawId of (entry.situational || [])) addSit(rawId);
+        for (const rawId of (entry.situational || [])) {
+          if (rawId === 'mejais') continue;
+          addSit(rawId);
+        }
+        const targetBeforeMejais = wantsMejais ? 4 : 5;
+        for (const rawId of backfillPool) {
+          if (sit.length >= targetBeforeMejais) break;
+          addSit(rawId);
+        }
+        if (wantsMejais) {
+          if (sit.length > 4) sit.length = 4;
+          addSit('mejais');
+        }
         for (const rawId of backfillPool) {
           if (sit.length >= 5) break;
           addSit(rawId);
@@ -5978,10 +6348,20 @@
         // 3) Ensure 4 distinct mode-legal Situational Counter Picks
         const counters = [];
         const usedCtItems = new Set();
+        const findCanonicalCounter = (itemId) => {
+          for (const arr of Object.values(EXTRA_COUNTERS_BY_TONE)) {
+            const hit = arr.find((x) => x.item === itemId);
+            if (hit) return hit;
+          }
+          return null;
+        };
         const addCt = (ct) => {
           const legalItem = sanitizeItemForChamp(ct.item, champ, isAram, [...usedCtItems]);
           if (legalItem && ITEMS[legalItem] && isItemLegalInMode(legalItem, isAram) && !usedCtItems.has(legalItem)) {
-            counters.push({ ...ct, item: legalItem });
+            const resolved = (legalItem !== ct.item && findCanonicalCounter(legalItem)) || ct;
+            if (resolved.triggerZh) registerZhString(resolved.trigger, resolved.triggerZh);
+            if (resolved.reasonZh) registerZhString(resolved.reason, resolved.reasonZh);
+            counters.push({ trigger: resolved.trigger, item: legalItem, reason: resolved.reason });
             usedCtItems.add(legalItem);
           }
         };
@@ -5992,7 +6372,9 @@
           addCt(ct);
         }
 
-        return { ...entry, starter, core, boots, situational: sit.slice(0, 5), counters: counters.slice(0, 4) };
+        const finalSit = sit.slice(0, 5);
+        const reconciled = reconcileBuildCopy(entry, core, boots, starter, finalSit, poolKey, tone, isAram);
+        return { ...entry, ...reconciled, starter, core, boots, situational: finalSit, counters: counters.slice(0, 4) };
       }
 
       // Playstyle-Specific Skill Max Order Shifts (when an alternate build changes skill max priority)
@@ -6329,6 +6711,22 @@
       function getRuneName(r) { return isZh() ? (ZH_TW.runes[r] || r) : r; }
       function getSpellName(s) { return isZh() ? (ZH_TW.spells[s] || s) : s; }
       function getShardLabel(s) { return isZh() ? (ZH_TW.shards[s] || s) : s; }
+      function renderShardPillsHtml(shardsStr) {
+        const zh = isZh();
+        const map = {
+          'Attack Speed':   { cls: 'is-as', en: '+10% AS',       zh: '+10% 攻速' },
+          'Adaptive Force': { cls: 'is-af', en: '+9 Adaptive',   zh: '+9 適性' },
+          'Ability Haste':  { cls: 'is-ah', en: '+8 Haste',      zh: '+8 疾速' },
+          'Scaling Health': { cls: 'is-hp', en: '+10–180 HP',    zh: '+10–180 生命' },
+          'Health':         { cls: 'is-hp', en: '+65 HP',        zh: '+65 生命' }
+        };
+        const parts = String(shardsStr || '').split(/\s*·\s*/).filter(Boolean);
+        if (!parts.length) return '';
+        return `<div class="hx-shard-pills">${parts.map((p) => {
+          const info = map[p] || { cls: 'is-af', en: p, zh: p };
+          return `<span class="hx-shard-pill ${info.cls}"><span class="hx-shard-dot" aria-hidden="true"></span>${escapeHtml(zh ? info.zh : info.en)}</span>`;
+        }).join('')}</div>`;
+      }
       function tr(s) { return isZh() ? (ZH_TW.strings[s] || s) : s; }
       function getChampSkills(champId) {
         if (isZh() && typeof ZH_TW !== 'undefined' && ZH_TW.skills && ZH_TW.skills[champId]) {
@@ -8241,21 +8639,79 @@
         return bonus;
       }
 
+      const AUG_REQUIRED_ITEMS = {
+        upgrade_immolate: ['sunfire', 'hollow_radiance'],
+        aram_quest_voidimmolation: ['sunfire', 'hollow_radiance'],
+        aram_quest_steelyourheart: ['heartsteel'],
+        aram_upgrade_collector: ['collector'],
+        aram_upgrade_ie: ['ie'],
+        aram_upgrade_sheen: ['trinity', 'lich_bane', 'iceborn'],
+        aram_upgrade_zh: ['zhonyas'],
+        upgrade_deathdance: ['deaths_dance'],
+        upgrade_ravenous: ['ravenous_hydra'],
+        upgrade_stormsurge: ['stormsurge'],
+        upgrade_sunderedsky: ['sundered_sky'],
+      };
+
+      const APEX_INVENTOR_CORE_ITEMS = new Set([
+        'heartsteel', 'unending_despair', 'eclipse', 'sundered_sky', 'fimbulwinter',
+        'locket', 'mikaels', 'zhonyas', 'banshees', 'kaenic', 'steraks', 'maw',
+        'seraphs', 'ludens', 'stormsurge', 'trinity', 'lich_bane', 'iceborn',
+        'rocketbelt', 'stridebreaker', 'profane_hydra', 'ravenous_hydra',
+        'spectral_cutlass', 'youmuus', 'randuins', 'shurelyas'
+      ]);
+
+      function isAugmentValidForRecommendedBuild(augId, build) {
+        const core = build.core || [];
+        const allItems = new Set([...core, ...(build.situational || [])]);
+        const req = AUG_REQUIRED_ITEMS[augId];
+        if (req && !req.some((it) => allItems.has(it))) return false;
+        if (augId === 'aram_apexinventor' && !core.some((it) => APEX_INVENTOR_CORE_ITEMS.has(it))) return false;
+        if (augId === 'no_mana_no_problem') {
+          const hasManaItem = [...allItems].some((it) => /Mana(?! Regen)/i.test((ITEMS[it]?.stats || []).join(' ')));
+          if (!hasManaItem) return false;
+        }
+        return true;
+      }
+
+      function getAugGradeSortRank(gradeStr) {
+        if (!gradeStr) return 0;
+        if (/^OP\b/i.test(gradeStr)) return 10;
+        if (/^S\+/i.test(gradeStr)) return 9;
+        if (/^S\b/i.test(gradeStr)) return 8;
+        if (/^A\+/i.test(gradeStr)) return 7;
+        if (/^A\b/i.test(gradeStr)) return 6;
+        if (/^B\+/i.test(gradeStr)) return 5;
+        if (/^B\b/i.test(gradeStr)) return 4;
+        if (/^C\+/i.test(gradeStr)) return 3;
+        if (/^C\b/i.test(gradeStr)) return 2;
+        return 1;
+      }
+
       function getChampAllPlaystyleAugments(champ, activeBuild, picked = []) {
         const curatedMap = new Map();
         for (const entry of (activeBuild.augments || [])) {
-          if (isAugmentEligibleForChamp(entry.id, champ.id) && !curatedMap.has(entry.id)) {
+          if (isAugmentEligibleForChamp(entry.id, champ.id) && isAugmentValidForRecommendedBuild(entry.id, activeBuild) && !curatedMap.has(entry.id)) {
             curatedMap.set(entry.id, entry);
           }
         }
 
-        const eligible = getEligibleAugmentIds(champ.id, 'all');
+        const eligible = getEligibleAugmentIds(champ.id, 'all')
+          .filter((id) => isAugmentValidForRecommendedBuild(id, activeBuild));
         const scored = eligible.map((id) => {
           const ev = evaluateAugmentForBuild(id, champ, activeBuild, picked);
           const cur = curatedMap.get(id) || null;
           const styleBonus = getPlaystyleStyleBonus(id, activeBuild);
           const curBoost = cur ? (cur.grade.startsWith('S+') ? 10 : cur.grade.startsWith('S') ? 6 : 3) : 0;
-          return { id, ev, cur, rankScore: (ev ? ev.rawScore : 0) + styleBonus + curBoost };
+          const displayGrade = cur ? cur.grade : ev.gradeLabel;
+          return {
+            id,
+            ev,
+            cur,
+            displayGrade,
+            gradeRank: getAugGradeSortRank(displayGrade),
+            rankScore: (ev ? ev.rawScore : 0) + styleBonus + curBoost
+          };
         }).sort((a, b) => b.rankScore - a.rankScore);
 
         const buckets = { prismatic: [], gold: [], silver: [] };
@@ -8264,9 +8720,12 @@
           if (r && buckets[r] && buckets[r].length < 4) buckets[r].push(item);
           if (buckets.prismatic.length >= 4 && buckets.gold.length >= 4 && buckets.silver.length >= 4) break;
         }
-        return [...buckets.prismatic, ...buckets.gold, ...buckets.silver].map(({ id, ev, cur }) => ({
+        for (const r of ['prismatic', 'gold', 'silver']) {
+          buckets[r].sort((a, b) => b.gradeRank - a.gradeRank || b.rankScore - a.rankScore);
+        }
+        return [...buckets.prismatic, ...buckets.gold, ...buckets.silver].map(({ id, ev, cur, displayGrade }) => ({
           id,
-          grade: cur ? cur.grade : ev.gradeLabel,
+          grade: displayGrade,
           why: cur ? cur.why : ev.reason,
           fromOtherStyle: null,
           ev
@@ -8298,6 +8757,19 @@
         let items = [];
         let isGlobalFallback = false;
 
+        const RARITY_ORDER = { prismatic: 3, gold: 2, silver: 1 };
+        const getDisplayGradeRank = (item) => {
+          const g = (item.cur && item.cur.grade && /^[SABCP][+\s]/.test(item.cur.grade))
+            ? item.cur.grade
+            : item.ev.gradeLabel;
+          return getAugGradeSortRank(g);
+        };
+        const compareAugItems = (a, b) =>
+          (RARITY_ORDER[AUGMENTS[b.id]?.rarity] || 0) - (RARITY_ORDER[AUGMENTS[a.id]?.rarity] || 0)
+          || getDisplayGradeRank(b) - getDisplayGradeRank(a)
+          || (b.ev.rawScore + getPlaystyleStyleBonus(b.id, build)) - (a.ev.rawScore + getPlaystyleStyleBonus(a.id, build))
+          || AUGMENTS[a.id].name.localeCompare(AUGMENTS[b.id].name);
+
         if (state.augScope === 'all') {
           items = getEligibleAugmentIds(champ.id, state.augRarity)
             .filter((id) => matchesQuery(id, curatedMap.get(id)?.why || ''))
@@ -8306,7 +8778,7 @@
               const cur = curatedMap.get(id);
               return { id, ev, cur };
             })
-            .sort((a, b) => (b.ev.rawScore + getPlaystyleStyleBonus(b.id, build)) - (a.ev.rawScore + getPlaystyleStyleBonus(a.id, build)) || AUGMENTS[a.id].name.localeCompare(AUGMENTS[b.id].name));
+            .sort(compareAugItems);
         } else {
           const recFiltered = allStyleAugs.filter((entry) => {
             const aug = AUGMENTS[entry.id];
@@ -8318,13 +8790,13 @@
               id: entry.id,
               ev: entry.ev || evaluateAugmentForBuild(entry.id, champ, build, picked),
               cur: entry
-            }));
+            })).sort(compareAugItems);
           } else {
             isGlobalFallback = true;
             items = getEligibleAugmentIds(champ.id, state.augRarity)
               .filter((id) => matchesQuery(id))
               .map((id) => ({ id, ev: evaluateAugmentForBuild(id, champ, build, picked), cur: curatedMap.get(id) || null }))
-              .sort((a, b) => b.ev.rawScore - a.ev.rawScore || AUGMENTS[a.id].name.localeCompare(AUGMENTS[b.id].name))
+              .sort(compareAugItems)
               .slice(0, 36);
           }
         }
@@ -9759,7 +10231,7 @@
 
         const champDisplayName = getChampName(champ);
         const isFaved = state.favorites.includes(champ.id);
-        const totalCoreGold = [...build.starter, build.boots[0], ...build.core].filter(Boolean)
+        const totalCoreGold = [build.boots[0], ...build.core].filter(Boolean)
           .reduce((sum, id) => sum + (ITEMS[id]?.gold || 0), 0);
 
         const coreHtml = build.core.map((id, idx) => {
@@ -9902,8 +10374,8 @@
                   <button type="button" class="hx-mode-pill ${!isAram ? 'is-active' : ''}" data-gamemode="sr">${zh ? '召喚峽谷出裝' : "Summoner's Rift Build"}</button>
                   <button type="button" class="hx-mode-pill ${isAram ? 'is-active' : ''}" data-gamemode="aram">${zh ? '隨機單中：大混戰 + 增幅裝置' : 'ARAM: Mayhem + Augment Picks'}</button>
                 </div>
-                <div class="hx-gold-total" title="${zh ? '起手裝 + 鞋子 + 3 件核心裝總計' : 'Starter + Boots + 3 Core Items'}">
-                  <span>${zh ? '核心總價' : 'Core Cost'}</span>
+                <div class="hx-gold-total" title="${zh ? '推薦鞋子 + 3 件核心裝總計（不含起手裝）' : 'Primary Boots + 3 Core Items (excl. starter)'}">
+                  <span>${zh ? '核心總價（鞋+3核）' : 'Core Cost (Boots+3)'}</span>
                   <strong>${totalCoreGold.toLocaleString()}g</strong>
                 </div>
               </div>
@@ -9998,7 +10470,7 @@
                     <span>${zh ? '情境／後期裝備（第 4–6 件）' : 'Situational / Late-Game Items (4th–6th)'}</span>
                     <span class="hx-stage-hint">${zh ? '依敵方陣容彈性調整' : 'Adapt to enemy comp'}</span>
                   </div>
-                  <div class="hx-item-grid">${build.situational.map((id) => renderItemCard(id)).join('')}</div>
+                  <div class="hx-item-grid">${build.situational.map((id) => renderItemCard(id, id === 'mejais' ? (zh ? '順風滾雪球替換' : 'Snowball Flex') : '')).join('')}</div>
                 </div>
               </div>
 
@@ -10038,7 +10510,7 @@
                 </div>
                 <div class="hx-shards">
                   <strong>${zh ? '屬性碎片' : 'Stat Shards'}</strong>
-                  <span>${escapeHtml(getShardLabel(build.runes.shards))}</span>
+                  ${renderShardPillsHtml(build.runes.shards)}
                 </div>
               </section>
             ` : ''}
@@ -10123,25 +10595,6 @@
                         </div>
                         <p class="hx-ability-desc">${escapeHtml(pair[1])}</p>
                       </div>
-                    </div>`;
-                  }).join('')}
-                </div>
-              </section>
-            ` : ''}
-
-            <!-- Quick ARAM Card Teaser when in SR mode -->
-            ${!isAram ? `
-              <section class="hx-panel hx-glass-soft" aria-label="${zh ? '隨機單中：大混戰精選增幅預覽' : 'ARAM Mayhem Quick Preview'}">
-                <div class="hx-panel-head" style="margin-bottom:10px;">
-                  <h3 class="hx-panel-title">${zh ? '精選大混戰增幅裝置' : 'Top ARAM: Mayhem Augments'}</h3>
-                  <button type="button" class="hx-btn hx-btn-primary" style="padding:5px 10px;" data-gamemode="aram">${zh ? '切換至大混戰' : 'Open ARAM View'}</button>
-                </div>
-                <div style="display:flex; flex-direction:column; gap:7px;">
-                  ${(getActiveBuild(champ, 'aram').build.augments || []).filter((a) => isAugmentEligibleForChamp(a.id, champ.id)).slice(0, 3).map((a) => {
-                    const aug = AUGMENTS[a.id];
-                    return `<div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px 10px; border-radius:9px; background:rgba(10,16,29,0.65); border:1px solid rgba(10,200,185,0.2);">
-                      <span style="font-size:13px; font-weight:600; color:var(--hx-gold-bright);">${escapeHtml(getAugName(a.id))}</span>
-                      <span class="hx-aug-rarity is-${aug.rarity}">${escapeHtml(getRarityLabel(aug.rarity))} · ${escapeHtml(getGradeLabel(a.grade))}</span>
                     </div>`;
                   }).join('')}
                 </div>
@@ -10451,6 +10904,15 @@
         const btn = e.target.closest('[data-champ]');
         if (btn) selectChampion(btn.dataset.champ, { clearInput: true });
       });
+
+      const quickScrollLeft = document.getElementById('quickScrollLeft');
+      const quickScrollRight = document.getElementById('quickScrollRight');
+      if (quickScrollLeft) {
+        quickScrollLeft.addEventListener('click', () => quickChipsEl.scrollBy({ left: -280, behavior: 'smooth' }));
+      }
+      if (quickScrollRight) {
+        quickScrollRight.addEventListener('click', () => quickChipsEl.scrollBy({ left: 280, behavior: 'smooth' }));
+      }
 
       fullRosterGridEl.addEventListener('click', (e) => {
         const btn = e.target.closest('[data-champ]');
@@ -10868,11 +11330,22 @@
         if (autoUpdateLabel) {
           if (updateState.checking) {
             autoUpdateLabel.textContent = zh ? '檢查更新中…' : 'Checking…';
-          } else if (hasUpdate) {
-            autoUpdateLabel.textContent = zh ? '發現新版本 ↻' : 'Update Ready ↻';
+          } else if (updateState.hasNewCommit) {
+            autoUpdateLabel.textContent = zh ? '網頁有新版本，點擊重整 ↻' : 'New Web Build — Reload ↻';
+          } else if (updateState.hasNewPatch) {
+            autoUpdateLabel.textContent = zh
+              ? `偵測到遊戲新版本 ${updateState.livePatch || ''} ↻`.trim()
+              : `New LoL Patch ${updateState.livePatch || ''} ↻`.trim();
           } else {
             autoUpdateLabel.textContent = zh ? '自動更新' : 'Auto-Sync';
           }
+        }
+        if (autoUpdateBtn) {
+          autoUpdateBtn.title = updateState.hasNewCommit
+            ? (zh ? '網頁前端已有新部署，點擊展開並重新整理套用最新版本' : 'A new web build is deployed — click to reload and apply')
+            : (updateState.hasNewPatch
+              ? (zh ? 'Riot 已釋出新遊戲版本，資料將於自動排程同步' : 'New Riot LoL patch detected; scheduled data sync pending')
+              : (zh ? '檢查網頁部署與 Riot 遊戲版本同步狀態' : 'Check web deployment and Riot patch sync status'));
         }
         if (!updatePopover) return;
         const livePatchText = updateState.livePatch
@@ -10956,7 +11429,7 @@
           if (!silent) {
             const zh = isZh();
             if (updateState.hasNewCommit || updateState.hasNewPatch) {
-              showToast(zh ? '發現新版本資料！點擊「立即重新整理套用」即可更新' : 'New update available! Click Reload to apply.');
+              showToast(zh ? '網頁有新版本！點擊「立即重新整理套用」即可更新' : 'New web build available! Click Reload to apply.');
             } else {
               showToast(zh ? `目前已是最新版本（Patch ${APP_BUILD_META.patch}）` : `Already on latest version (Patch ${APP_BUILD_META.patch})`);
             }
