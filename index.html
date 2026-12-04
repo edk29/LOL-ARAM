@@ -6144,8 +6144,11 @@
         };
         const suffix = TONE_SUFFIX[poolKey] || TONE_SUFFIX[tone] || TONE_SUFFIX.hybrid;
 
-        // Derive crisp role flavor keyword from existing styleShort/styleTag for high-clarity pill names
+        // Derive crisp role flavor keyword from core items + existing styleShort/styleTag
         const rawStyleCtx = `${entry.styleTag || ''} ${entry.styleShort || ''}`.toLowerCase();
+        const onHitCoreCount = core.filter((it) => ['guinsoo', 'bork', 'kraken', 'terminus', 'wits_end', 'nashors'].includes(it)).length;
+        const hasPureCritCore = core.some((it) => ['ie', 'yuntal', 'collector', 'navori'].includes(it));
+        const isOnHitCore = coreSet.has('guinsoo') || (onHitCoreCount >= 2 && !hasPureCritCore);
         const roleFlavor = /burn|dot|雙燒/.test(rawStyleCtx) ? { en: 'Burn', zh: '雙燒' }
           : /safe|anti-burst|保命|防刺客/.test(rawStyleCtx) ? { en: 'Safe', zh: '保命' }
           : /cdr|haste|ult|極速|疾速/.test(rawStyleCtx) ? { en: 'Haste', zh: '極速' }
@@ -6154,8 +6157,8 @@
           : /anti-ad|armor|反傷/.test(rawStyleCtx) ? { en: 'Anti-AD', zh: '反傷' }
           : /shield|heal|enchanter|護盾|奶/.test(rawStyleCtx) ? { en: 'Support', zh: '護盾' }
           : /drain|lifesteal|吸血/.test(rawStyleCtx) ? { en: 'Drain', zh: '續戰' }
+          : (isOnHitCore || /on-hit|onhit|特效|鬼索|殞落/.test(rawStyleCtx)) ? { en: 'On-Hit', zh: '特效' }
           : /crit|暴擊/.test(rawStyleCtx) ? { en: 'Crit', zh: '暴擊' }
-          : /on-hit|onhit|特效/.test(rawStyleCtx) ? { en: 'On-Hit', zh: '特效' }
           : /lethality|sniper|致命|穿甲|狙擊/.test(rawStyleCtx) ? { en: 'Lethality', zh: '穿甲' }
           : { en: suffix.en.split(' ')[0], zh: suffix.shortZh };
 
@@ -6163,12 +6166,15 @@
         let label = entry.label;
         const labelMissingItem = Boolean(findMissingItemInText(label, coreSet, false));
         const labelHasCore = mentionsAnyCoreItem(label, core);
-        if ((labelMissingItem || !labelHasCore) && c0 && c1) {
+        const labelWrongCrit = isOnHitCore && /crit|暴擊/i.test(label);
+        if ((labelMissingItem || !labelHasCore || labelWrongCrit) && c0 && c1) {
           const prefix = isAram ? 'ARAM ' : '';
           const zhPrefix = isAram ? '大混戰 ' : '';
-          if (labelMissingItem) {
-            label = `${prefix}${shortEnItemName(c0)} + ${shortEnItemName(c1)} ${suffix.en}`;
-            const zhLabel = `${zhPrefix}${zhItemName(c0)}＋${zhItemName(c1)}${suffix.zh}`;
+          if (labelMissingItem || labelWrongCrit) {
+            const lblEn = isOnHitCore ? 'On-Hit Shred' : suffix.en;
+            const lblZh = isOnHitCore ? '攻速特效流' : suffix.zh;
+            label = `${prefix}${shortEnItemName(c0)} + ${shortEnItemName(c1)} ${lblEn}`;
+            const zhLabel = `${zhPrefix}${zhItemName(c0)}＋${zhItemName(c1)}${lblZh}`;
             registerZhString(label, zhLabel);
           } else {
             const origZh = (typeof ZH_TW !== 'undefined' && ZH_TW.strings && ZH_TW.strings[label]) || label;
@@ -6182,7 +6188,8 @@
         let styleShort = entry.styleShort;
         const shortMissingItem = Boolean(findMissingItemInText(styleShort, coreSet, false));
         const shortHasCore = mentionsAnyCoreItem(styleShort, core);
-        if ((shortMissingItem || !shortHasCore) && c0 && c1) {
+        const shortWrongCrit = isOnHitCore && /crit|暴擊/i.test(`${styleShort} ${(typeof ZH_TW !== 'undefined' && ZH_TW.strings && ZH_TW.strings[styleShort]) || ''}`);
+        if ((shortMissingItem || !shortHasCore || shortWrongCrit) && c0 && c1) {
           styleShort = `${shortEnItemName(c0)} + ${shortEnItemName(c1)} ${roleFlavor.en}`;
           const zhShort = `${shortZhItemName(c0)}·${shortZhItemName(c1)}${roleFlavor.zh}`;
           registerZhString(styleShort, zhShort);
@@ -7481,7 +7488,7 @@
         windspeakers: ['heal_shield'],
         group_hug: ['heal_shield'],
         master_duality: ['ap', 'ad', 'as', 'melee'],
-        big_shot: ['crit', 'as', 'ad'],
+        big_shot: ['crit', 'ad'],
         third_times_harm: ['onhit', 'as', 'ad'],
         clown_college: ['assassin', 'melee', 'ad', 'ap'],
         mosh_monster: ['tank', 'hp', 'ult', 'melee'],
@@ -7491,7 +7498,7 @@
         recursion: ['haste', 'spell', 'universal'],
         phenomenal_evil: ['ap', 'spell', 'dot'],
         tank_engine: ['tank', 'hp'],
-        shrink_engine: ['ranged', 'haste', 'heal_shield', 'universal'],
+        shrink_engine: ['ranged', 'haste', 'universal'],
         scopier_weapons: ['as', 'ad', 'onhit', 'melee', 'ranged'],
         ethereal_weapon: ['onhit', 'spell', 'ap', 'ad'],
         marksmage: ['ap', 'as', 'melee'],
@@ -7545,7 +7552,7 @@
         aram_dawnbringersresolve: ["hp"],
         aram_divebomber: ["universal"],
         aram_divinedomain: ["assassin", "haste", "spell"],
-        aram_divineintervention: ["heal_shield", "spell"],
+        aram_divineintervention: ["tank", "universal"],
         aram_dontblink: ["dash"],
         aram_doubletap: ["crit", "as", "onhit"],
         aram_earthwake: ["dash", "spell"],
@@ -7568,7 +7575,7 @@
         aram_infernotriggered: ["heal_shield"],
         aram_itscritical: ["crit"],
         aram_itskillingtime: ["spell", "ult"],
-        aram_juiced: ["ap", "crit", "as", "onhit", "heal_shield"],
+        aram_juiced: ["ap", "crit", "as", "onhit"],
         aram_legday: ["cc"],
         aram_lightemup: ["ap", "ranged"],
         aram_madscientist: ["haste", "spell"],
@@ -7589,7 +7596,7 @@
         aram_quickstep: ["dash", "spell"],
         aram_rabblerousing: ["spell"],
         aram_scopedweapons: ["ranged"],
-        aram_searingdawn: ["ap", "heal_shield", "spell"],
+        aram_searingdawn: ["ap", "spell"],
         aram_shrinkray: ["as"],
         aram_skilledsniper: ["ranged", "haste", "spell", "ult"],
         aram_slaparound: ["cc"],
@@ -7606,7 +7613,7 @@
         aram_stuckinherewithme: ["tank", "melee", "cc", "haste", "spell"],
         aram_sustainingstrike: ["spell"],
         aram_symphonyofwar: ["universal"],
-        aram_tankitorleaveit: ["crit", "tank", "heal_shield"],
+        aram_tankitorleaveit: ["crit", "tank"],
         aram_terror: ["melee", "cc", "spell"],
         aram_threadtheneedle: ["ap", "ad", "tank"],
         aram_transmutechaos: ["universal"],
@@ -7649,7 +7656,7 @@
         growthspurt: ["hp", "melee", "cc", "spell"],
         handofbaron: ["universal"],
         heavyisthecrown: ["ap", "ad", "as", "assassin", "spell"],
-        hextechsoul: ["heal_shield", "cc", "spell"],
+        hextechsoul: ["cc", "spell", "universal"],
         itsgotime: ["spell"],
         keepgoing: ["haste", "spell"],
         killsecured: ["universal"],
@@ -7701,11 +7708,13 @@
         wardingweapon: ["tank", "armor", "spell"],
         warlockjuicebox: ["universal"],
         weaponofdestiny: ["assassin"],
-        youspinmerightround: ["heal_shield", "melee", "spell"]
+        youspinmerightround: ["dash", "melee", "ad"]
       };
 
       function getBuildProfile(champ, build) {
-        const items = new Set([...(build.starter || []), ...(build.boots || []), ...(build.core || []), ...(build.situational || [])]);
+        const core = build.core || [];
+        const coreSet = new Set(core);
+        const items = new Set([...(build.starter || []), ...(build.boots || []), ...core, ...(build.situational || [])]);
         const tone = build.styleTone || '';
         const tag = (build.styleTag || '').toUpperCase();
         const arch = champ.archKey;
@@ -7715,14 +7724,17 @@
         const isAd = tone === 'ad' || tag.includes('AD') || tag.includes('CRIT') || tag.includes('LETHALITY') || ['crit_adc', 'onhit_adc', 'spellblade_adc', 'ad_assassin_mid', 'ad_assassin_jgl', 'crit_melee', 'bruiser_diver', 'juggernaut', 'assassin_sup'].includes(arch) || ['ie', 'bork', 'kraken', 'eclipse', 'sundered_sky', 'youmuus', 'hubris', 'trinity', 'yuntal', 'collector'].some((i) => items.has(i));
         const isTank = tone === 'tank' || tag.includes('TANK') || ['vanguard_tank', 'engage_sup', 'juggernaut'].includes(arch) || ['heartsteel', 'warmogs', 'unending_despair', 'sunfire', 'hollow_radiance', 'jaksho', 'fimbulwinter'].some((i) => items.has(i));
         const isHealShield = tone === 'support' || arch === 'enchanter_sup' || (tone !== 'tank' && ['moonstone', 'ardent', 'redemption', 'staff_water', 'mikaels', 'locket'].some((i) => items.has(i)));
+        const hasPureCritCore = ['ie', 'collector', 'yuntal', 'navori', 'rfc', 'pd'].some((i) => coreSet.has(i));
+        const onHitCoreCount = ['guinsoo', 'bork', 'kraken', 'terminus', 'wits_end', 'nashors'].filter((i) => coreSet.has(i)).length;
+        const isOnHitCore = coreSet.has('guinsoo') || (onHitCoreCount >= 2 && !hasPureCritCore) || tag.includes('ON-HIT');
 
         if (isAp) p.add('ap');
         if (isAd) p.add('ad');
         if (isTank) { p.add('tank'); p.add('hp'); }
         if (isHealShield) p.add('heal_shield');
-        if (['crit_adc', 'crit_melee'].includes(arch) || tag.includes('CRIT') || items.has('ie') || items.has('collector')) p.add('crit');
+        if (!isOnHitCore && (hasPureCritCore || (['crit_adc', 'crit_melee'].includes(arch) && !items.has('guinsoo')) || tag.includes('CRIT'))) p.add('crit');
         if (['crit_adc', 'onhit_adc', 'crit_melee'].includes(arch) || items.has('guinsoo') || items.has('nashors') || items.has('bork') || items.has('kraken') || items.has('yuntal')) p.add('as');
-        if (['onhit_adc'].includes(arch) || tag.includes('ON-HIT') || items.has('guinsoo') || items.has('bork') || items.has('nashors') || items.has('terminus')) p.add('onhit');
+        if (isOnHitCore || ['onhit_adc'].includes(arch) || items.has('guinsoo') || items.has('bork') || items.has('nashors') || items.has('terminus')) p.add('onhit');
         if (['dot_battlemage', 'mage_sup'].includes(arch) || tag.includes('BURN') || items.has('liandrys') || items.has('blackfire')) p.add('dot');
         if (['ad_assassin_mid', 'ad_assassin_jgl', 'ap_assassin', 'assassin_sup'].includes(arch) || tag.includes('LETHALITY') || items.has('hubris')) { p.add('assassin'); p.add('dash'); }
         if (['bruiser_diver', 'juggernaut', 'vanguard_tank', 'engage_sup', 'crit_melee', 'ap_assassin', 'ap_skirmisher', 'ad_assassin_mid', 'ad_assassin_jgl', 'assassin_sup'].includes(arch)) p.add('melee');
@@ -8059,75 +8071,145 @@
             : `Crit Chance plus crit lifesteal keeps ${cName} healthy while shredding fights with ${corePair}.`,
           master_duality: zh
             ? `${cName}技能與普攻交替疊加巨量物攻與魔攻，持久戰越打越猛，與${corePair}完美契合。`
-            : `Weaving ${cName}’s ${maxSk} and autos stacks huge AD & AP in extended bridge fights with ${corePair}.`
+            : `Weaving ${cName}’s ${maxSk} and autos stacks huge AD & AP in extended bridge fights with ${corePair}.`,
+          scopier_weapons: zh
+            ? `+150 攻擊距離讓${cName}能在更安全的位置持續普攻拉打，搭配${corePair}大幅提升輸出與生存空間。`
+            : `+150 Attack Range lets ${cName} kite and poke safely outside enemy engage range with ${corePair}.`,
+          scopiest_weapons: zh
+            ? `+250 超遠攻擊距離直接改寫${cName}的輸出環境，搭配${corePair}可在敵方技能射程外安全收割。`
+            : `+250 Attack Range transforms ${cName}’s reach, shredding fights safely from afar with ${corePair}.`,
+          aram_scopedweapons: zh
+            ? `額外攻擊距離讓${cName}普攻壓制力與走砍容錯率明顯提升，與${corePair}相輔相成。`
+            : `Bonus Attack Range improves ${cName}’s kiting safety and poke pressure alongside ${corePair}.`,
+          aram_juiced: zh
+            ? `每次普攻命中附帶可暴擊的額外魔法傷害，讓${cName}搭配${corePair}打出對手極難防禦的混傷輸出。`
+            : `Adds crit-capable magic On-Hit damage to ${cName}’s autos, creating deadly mixed DPS with ${corePair}.`,
+          big_shot: zh
+            ? `將攻速轉化為高額暴擊傷害與額外物攻，讓${cName}「${styleLbl}」每一發暴擊普攻都具備毀滅級單發爆發。`
+            : `Converts Attack Speed into massive Crit Damage and bonus AD, turning ${cName}’s ${styleLbl} crits into cannons.`,
+          ultra_hydra: zh
+            ? `與${cName}核心九頭蛇路線完美契合，合成即可免費獲得海神之斧並朝究極九頭蛇範圍劈砍進化。`
+            : `Synergizes with ${cName}’s Hydra core, granting free Tiamats toward the massive Ultra Hydra cleave upgrade.`,
+          shrink_engine: zh
+            ? `參與擊殺持續縮小體型並疊加技能疾速與跑速，讓${cName}在橋上更難被指向技命中且施法更流暢。`
+            : `Takedowns shrink ${cName}’s hitbox while stacking Ability Haste and Move Speed for cleaner bridge kiting.`,
+          aram_typhoon: zh
+            ? `普攻自動對附近額外目標射出分裂箭並附帶特效，讓${cName}搭配${corePair}的團戰範圍輸出倍增。`
+            : `Fires secondary on-hit bolts on every attack, multiplying ${cName}’s ${corePair} teamfight AoE.`,
+          aram_symphonyofwar: zh
+            ? `同時享有致命節奏與征服者雙重疊層，讓${cName}搭配${corePair}在持久團戰中越打越快、越打越痛。`
+            : `Combines Lethal Tempo and Conqueror stacks so ${cName} ramps unstoppable DPS with ${corePair}.`,
+          aram_cruelty: zh
+            ? `每次對敵人施加硬控都會落下高額範圍彗星傷害，讓${cName}前排開戰與留人同時補出可觀爆發。`
+            : `Calls down a high-damage comet on every hard CC, adding huge burst to ${cName}’s engages.`,
+          aram_bigbrain: zh
+            ? `將高額魔攻轉化為巨量護盾，大幅補強${cName}「${styleLbl}」的進場容錯率與對拼資本。`
+            : `Converts ${cName}’s AP pool into a massive renewing shield for safer ${styleLbl} fights.`,
+          aram_breadandbutter: zh
+            ? `直接賦予${qSk}高達 100 技能疾速，讓${cName}核心技能幾乎零空窗連發。`
+            : `Grants +100 Ability Haste to ${cName}’s ${qSk} for near-constant spell cycling.`,
+          aram_canttouchthis: zh
+            ? `施放${rSk}後獲得短暫無敵時間，讓${cName}開團進場或反手開大都能無傷扛過集火。`
+            : `Grants brief Invulnerability after casting ${cName}’s ${rSk} to survive heavy focus fire.`,
+          aram_impassable: zh
+            ? `定身敵人時同步觸發冰川緩速領域並降低敵方傷害，讓${cName}前排留人與保排價值翻倍。`
+            : `Immobilizing enemies creates a slowing Glacial zone that cuts enemy damage during ${cName}’s engages.`,
+          aram_slaparound: zh
+            ? `每次定身敵人都永久疊加適性之力，讓${cName}在嚎哭深淵團戰越打越硬、威脅越疊越高。`
+            : `Permanently stacks Adaptive Force on every immobilize, scaling ${cName} through nonstop bridge fights.`,
+          aram_dawnbringersresolve: zh
+            ? `低血量時自動回復巨量生命，搭配${corePair}讓${cName}殘血反打與前排扛傷極難被收掉。`
+            : `Triggers a massive low-HP heal that keeps ${cName} alive through focus fire with ${corePair}.`,
+          aram_proteinshake: zh
+            ? `依額外雙防大幅放大治療與護盾強度，讓${cName}坦裝同時獲得驚人護盾與續航收益。`
+            : `Converts ${cName}’s bonus Armor & MR into huge Heal and Shield Power alongside ${corePair}.`,
+          deft: zh
+            ? `直接提供 60% 高額攻速，讓${cName}前期就能靠${corePair}迅速打出流暢走砍與特效疊層。`
+            : `Flat +60% Attack Speed immediately accelerates ${cName}’s ${corePair} kiting and on-hit tempo.`,
+          lightning_strikes: zh
+            ? `拉高攻速上限並在高攻速時附加額外魔法命中傷害，讓${cName}搭配${corePair}融化前排效率極高。`
+            : `Raises Attack Speed cap and adds bonus magic on-hit damage for ${cName}’s ${corePair} shred.`,
+          third_times_harm: zh
+            ? `每第三次普攻觸發高額額外傷害，與${cName}「${styleLbl}」的${corePair}高頻普攻節奏完美共振。`
+            : `Every third attack deals bonus damage, amplifying ${cName}’s rapid ${corePair} auto cadence.`,
+          ethereal_weapon: zh
+            ? `讓${cName}的${maxSk}等技能直接觸發裝備命中特效，搭配${corePair}在遠距離就能打出完整特效傷害。`
+            : `Allows ${cName}’s ${maxSk} and abilities to proc ${corePair} on-hit effects from safe range.`,
+          mystic_punch: zh
+            ? `每次普攻命中都能縮短所有基礎技能冷卻，讓${cName}透過普攻不斷刷新${maxSk}連招循環。`
+            : `Auto-attacks refund basic ability cooldowns, letting ${cName} cycle ${maxSk} nonstop.`,
+          mind_to_matter: zh
+            ? `獲得等同於 50% 最大魔力的額外生命，讓${cName}搭配${corePair}兼顧藍量續航與紮實血線。`
+            : `Grants bonus Health equal to 50% of Max Mana, pairing cleanly with ${cName}’s ${corePair} mana pool.`,
+          blue_barrier: zh
+            ? `消耗魔力即可轉化為高頻護盾，讓${cName}持續施放${maxSk}時幾乎常駐吸收傷害。`
+            : `Converts spent Mana into frequent shields while ${cName} cycles ${maxSk} on the bridge.`,
+          no_mana_no_problem: zh
+            ? `將裝備魔力轉化為魔攻並額外提升 15% 總魔攻，直接把${cName}${corePair}的法傷上限拉滿。`
+            : `Converts item Mana into AP plus +15% total AP, maximizing ${cName}’s ${corePair} spell burst.`,
+          ultimate_recursion: zh
+            ? `賦予${rSk}高達 50 終極技能疾速，讓${cName}幾乎每波橋上團戰都能準時交出關鍵大絕。`
+            : `+50 Ultimate Haste ensures ${cName}’s ${rSk} is up for almost every bridge teamfight.`,
+          ultimate_revolution: zh
+            ? `每回合可連續施放兩次${rSk}，讓${cName}在團戰中打出雙倍控場或雙倍爆發收割。`
+            : `Lets ${cName} cast ${rSk} twice per round for double teamfight control or burst.`,
+          arcane_axiom: zh
+            ? `直接強化${rSk}傷害並於參與擊殺時返還冷卻，讓${cName}團戰收割時能頻繁連開大絕。`
+            : `Boosts ${cName}’s ${rSk} damage and refunds cooldown on takedowns for chained ultimates.`
         };
         const cleanZh = (s) => (zh ? String(s).replace(/」\s+(?=[\u4e00-\u9fff])/g, '」').replace(/(?<=[\u4e00-\u9fff])\s+([QWER]「)/g, '$1') : s);
         if (SPECIFIC[augId]) return cleanZh(SPECIFIC[augId]);
 
-        // Tag-driven champion-specific rationale for every other augment
+        // Card-effect-anchored rationale: guarantees semantic accuracy and zero duplicate rationales across cards
+        const rawEff = (getAugEffect(augId) || '').replace(/\s+/g, ' ').trim();
+        const extractClause = (txt) => {
+          if (!txt) return '';
+          const first = txt.split(/[。！？\n]|(?<!\d)\.(?!\d)/)[0].trim().replace(/[，,;；:：]+$/, '');
+          const limit = zh ? 38 : 76;
+          if (first.length <= limit) return first;
+          return `${first.slice(0, limit - 1).trim()}…`;
+        };
+        const clause = extractClause(rawEff);
         const tags = AUGMENT_TAGS[augId] || [];
-        if (tags.includes('ult')) {
+
+        if (clause) {
+          if (score < 64) {
+            return cleanZh(zh
+              ? `「${clause}」對${cName}（${styleLbl}）屬堪用過渡卡，若同組有更高分核心增幅建議優先替換。`
+              : `"${clause}" is a playable filler for ${cName} (${styleLbl}) — swap for higher-synergy picks if offered.`);
+          }
+          if (tags.includes('ult')) {
+            return cleanZh(zh
+              ? `透過「${clause}」強化${cName}的${rSk}團戰表現，搭配${corePair}更具決定性影響力。`
+              : `"${clause}" amplifies ${cName}’s ${rSk} teamfight impact alongside ${corePair}.`);
+          }
+          if (tags.includes('heal_shield')) {
+            return cleanZh(zh
+              ? `透過「${clause}」放大${cName}團隊保護與續航效益，與${corePair}相得益彰。`
+              : `"${clause}" boosts ${cName}’s team sustain and protection alongside ${corePair}.`);
+          }
+          if (tags.includes('tank') || tags.includes('hp') || tags.includes('armor')) {
+            return cleanZh(zh
+              ? `憑藉「${clause}」補強${cName}前排坦度與容錯率，搭配${corePair}更易掌控戰線。`
+              : `"${clause}" reinforces ${cName}’s frontline durability alongside ${corePair}.`);
+          }
+          if (tags.includes('onhit') || tags.includes('as') || tags.includes('crit')) {
+            return cleanZh(zh
+              ? `藉由「${clause}」提升${cName}普攻輸出上限，與「${styleLbl}」的${corePair}節奏高度契合。`
+              : `"${clause}" elevates ${cName}’s ${styleLbl} auto-attack DPS with ${corePair}.`);
+          }
           return cleanZh(zh
-            ? `強化${cName}的${rSk}團戰影響力，搭配${corePair}在關鍵會戰打出決定性表現。`
-            : `Amplifies ${cName}’s ${rSk} teamfight impact alongside ${corePair}.`);
+            ? `具備「${clause}」效果，能與${cName}主點${maxSk}及${corePair}形成良好聯動。`
+            : `"${clause}" pairs cleanly with ${cName}’s ${maxSk} and ${corePair} in ${styleLbl}.`);
         }
-        if (tags.includes('dot')) {
-          return cleanZh(zh
-            ? `透過${cName}的${maxSk}持續掛上灼燒壓血，與${corePair}的持續消耗節奏高度契合。`
-            : `Pairs with ${cName}’s ${maxSk} and ${corePair} to keep relentless burn pressure on grouped enemies.`);
-        }
-        if (tags.includes('haste')) {
-          return cleanZh(zh
-            ? `顯著縮短${cName}主點${maxSk}與${rSk}冷卻，提升「${styleLbl}」在橋上的施法頻率。`
-            : `Cuts ${cName}’s ${maxSk} and ${rSk} cooldowns for higher ${styleLbl} spell uptime.`);
-        }
-        if (tags.includes('heal_shield')) {
-          return zh
-            ? `直接放大${cName}的治療與護盾效益，搭配${corePair}讓團隊續戰力大幅升級。`
-            : `Multiplies ${cName}’s heal/shield output alongside ${corePair} to keep teammates alive.`;
-        }
-        if (tags.includes('crit')) {
-          return zh
-            ? `強化${cName}「${styleLbl}」的暴擊爆發上限，配合${corePair}中後期輸出極具毀滅性。`
-            : `Elevates ${cName}’s ${styleLbl} crit ceiling alongside ${corePair} in mid-to-late fights.`;
-        }
-        if (tags.includes('onhit') || tags.includes('as')) {
-          return zh
-            ? `大幅提升${cName}的攻速與特效觸發頻率，與${corePair}搭配融化前排效率極高。`
-            : `Boosts ${cName}’s Attack Speed and on-hit tempo, shredding frontlines with ${corePair}.`;
-        }
-        if (tags.includes('ap')) {
-          return zh
-            ? `為${cName}補充可觀魔攻與爆發係數，讓 ${maxSk} 與 ${rSk} 搭配${corePair}更具威脅。`
-            : `Adds strong AP scaling for ${cName}’s ${maxSk} and ${rSk} with ${corePair}.`;
-        }
-        if (tags.includes('tank') || tags.includes('hp')) {
-          return zh
-            ? `補強${cName}前排坦度與容錯率，搭配${corePair}能在橋上穩穩吃下傷害並拉扯戰線。`
-            : `Reinforces ${cName}’s frontline durability alongside ${corePair} in chaotic bridge brawls.`;
-        }
-        if (tags.includes('assassin') || tags.includes('ad')) {
-          return zh
-            ? `強化${cName}「${styleLbl}」的物理爆發與收割能力，配合${corePair}更易秒殺後排。`
-            : `Sharpens ${cName}’s ${styleLbl} physical burst and pick potential with ${corePair}.`;
-        }
-        if (tags.includes('dash')) {
-          return zh
-            ? `放大${cName}的位移機動與追擊能力，讓「${styleLbl}」在進場與拉打間更游刃有餘。`
-            : `Boosts ${cName}’s mobility and dive agility for cleaner ${styleLbl} engagements.`;
-        }
-        if (tags.includes('cc')) {
-          return zh
-            ? `放大${cName}的控場連動效益，幫助團隊在嚎哭深淵穩定開戰與反手保護。`
-            : `Rewards ${cName}’s crowd control with stronger engage and peel value on the bridge.`;
-        }
-        return score >= 64
+
+        return cleanZh(score >= 64
           ? (zh
-            ? `與${cName}（${styleLbl}）的 ${maxSk} 與${corePair}屬性契合，無核心 S+ 卡時表現穩健。`
+            ? `與${cName}（${styleLbl}）的${maxSk}與${corePair}屬性契合，無核心 S+ 卡時表現穩健。`
             : `Strong synergy with ${cName}’s ${maxSk} and ${corePair} when top S+ cards aren’t offered.`)
           : (zh
             ? `對${cName}（${styleLbl}）屬於堪用的過渡增幅，若同組有更高分核心卡建議優先替換。`
-            : `Playable filler for ${cName} (${styleLbl}) — swap for higher-synergy picks if offered.`);
+            : `Playable filler for ${cName} (${styleLbl}) — swap for higher-synergy picks if offered.`));
       }
 
       function classifyAramPlaystyle(champ, build) {
@@ -9053,11 +9135,13 @@
         if (/lethality|sniper|one-shot|alpha/.test(tagStr) || items.has('hubris') || items.has('youmuus') || items.has('opportunity')) {
           if (tags.includes('assassin') || ['blade_waltz', 'executioner', 'aram_upgrade_collector', 'weaponofdestiny', 'shadow_runner', 'blunt_force', 'jeweled_gauntlet'].includes(augId)) bonus += 15;
         }
-        if (/crit|spin/.test(tagStr) || items.has('ie') || items.has('yuntal') || items.has('collector')) {
+        const isOnHitPlaystyle = items.has('guinsoo') || (/on-hit|onhit|特效|鬼索|殞落/.test(tagStr) && !items.has('ie') && !items.has('yuntal') && !items.has('collector'));
+        if (!isOnHitPlaystyle && (/crit|spin/.test(tagStr) || items.has('ie') || items.has('yuntal') || items.has('collector'))) {
           if (tags.includes('crit') || ['aram_upgrade_ie', 'aram_itscritical', 'soul_siphon', 'big_shot', 'jeweled_gauntlet', 'aram_doubletap', 'vulnerability'].includes(augId)) bonus += 16;
         }
-        if (/on-hit|machinegun|tank-shred|anti-tank/.test(tagStr) || items.has('guinsoo') || items.has('bork') || items.has('nashors') || items.has('kraken')) {
+        if (isOnHitPlaystyle || /on-hit|machinegun|tank-shred|anti-tank/.test(tagStr) || items.has('guinsoo') || items.has('bork') || items.has('nashors') || items.has('kraken')) {
           if (tags.includes('onhit') || tags.includes('as') || ['dual_wield', 'tap_dancer', 'lightning_strikes', 'deft', 'master_duality', 'aram_typhoon', 'aram_symphonyofwar', 'aram_firebrand', 'aram_doubletap'].includes(augId)) bonus += 16;
+          if (augId === 'big_shot') bonus -= 30;
         }
         if (/drain|lifesteal|survivability/.test(tagStr) || items.has('bt') || items.has('ravenous_hydra') || items.has('deaths_dance')) {
           if (['soul_siphon', 'aram_dawnbringersresolve', 'warlockjuicebox', 'still_here', 'aram_sustainingstrike', 'aram_criticalhealing', 'escape_plan'].includes(augId)) bonus += 16;
@@ -9078,6 +9162,7 @@
         aram_upgrade_zh: ['zhonyas'],
         upgrade_deathdance: ['deaths_dance'],
         upgrade_ravenous: ['ravenous_hydra'],
+        ultra_hydra: ['ravenous_hydra', 'profane_hydra', 'titanic_hydra', 'stridebreaker'],
         upgrade_stormsurge: ['stormsurge'],
         upgrade_sunderedsky: ['sundered_sky'],
       };
@@ -9092,9 +9177,15 @@
 
       function isAugmentValidForRecommendedBuild(augId, build) {
         const core = build.core || [];
+        const coreSet = new Set(core);
         const allItems = new Set([...core, ...(build.situational || [])]);
         const req = AUG_REQUIRED_ITEMS[augId];
         if (req && !req.some((it) => allItems.has(it))) return false;
+        if (augId === 'ultra_hydra' && !core.some((it) => ['ravenous_hydra', 'profane_hydra', 'titanic_hydra', 'stridebreaker'].includes(it))) return false;
+        if (augId === 'big_shot') {
+          const hasCritCore = core.some((it) => ['ie', 'collector', 'yuntal', 'navori', 'rfc', 'pd', 'er'].includes(it));
+          if (coreSet.has('guinsoo') || !hasCritCore) return false;
+        }
         if (augId === 'glasscannon' && build.styleTone === 'tank') return false;
         if (augId === 'aram_apexinventor' && !core.some((it) => APEX_INVENTOR_CORE_ITEMS.has(it))) return false;
         if (augId === 'no_mana_no_problem') {
@@ -9347,13 +9438,18 @@
         const isRanged = (excl & 512) !== 0;
 
         // Inspect active build items + tone to score every Stat Anvil dynamically
+        const coreSet = new Set(build.core || []);
         const items = new Set([...(build.core || []), ...(build.boots || [])]);
         const tone = build.styleTone || 'hybrid';
-        const tagStr = `${build.styleTag || ''} ${build.styleShort || ''} ${build.label || ''}`.toLowerCase();
+        const zhShort = tr(build.styleShort || '');
+        const tagStr = `${build.styleTag || ''} ${build.styleShort || ''} ${zhShort} ${build.label || ''}`.toLowerCase();
 
-        const hasCrit = [...items].some((id) => ['ie', 'collector', 'yuntal', 'rfc', 'pd', 'navori', 'ldr', 'mortal_reminder', 'shieldbow', 'er'].includes(id)) || /crit/.test(tagStr);
+        const hasPureCritCore = [...coreSet].some((id) => ['ie', 'collector', 'yuntal', 'navori', 'rfc', 'pd'].includes(id));
+        const hasOnHit = [...coreSet].some((id) => ['guinsoo', 'bork', 'terminus', 'wits_end', 'nashors'].includes(id))
+          || (coreSet.has('kraken') && !hasPureCritCore)
+          || /on-hit|onhit|特效|鬼索|殞落/.test(tagStr);
+        const hasCrit = !coreSet.has('guinsoo') && (hasPureCritCore || (!hasOnHit && ([...items].some((id) => ['ie', 'collector', 'yuntal', 'rfc', 'pd', 'navori', 'ldr', 'mortal_reminder', 'shieldbow', 'er'].includes(id)) || /crit|暴擊/.test(tagStr))));
         const hasLeth = [...items].some((id) => ['hubris', 'youmuus', 'opportunity', 'profane_hydra', 'edge_of_night', 'seryldas'].includes(id)) || /lethality/.test(tagStr);
-        const hasOnHit = [...items].some((id) => ['guinsoo', 'kraken', 'bork', 'terminus', 'wits_end', 'nashors'].includes(id)) || /on-hit/.test(tagStr);
         const hasAP = tone === 'ap' || [...items].some((id) => ['rabadons', 'shadowflame', 'ludens', 'malignance', 'blackfire', 'liandrys', 'stormsurge', 'lich_bane', 'riftmaker', 'nashors', 'rod_of_ages', 'seraphs'].includes(id));
         const hasTank = tone === 'tank' || [...items].some((id) => ['heartsteel', 'unending_despair', 'warmogs', 'jaksho', 'kaenic', 'sunfire', 'hollow_radiance', 'thornmail', 'frozen_heart', 'randuins', 'fimbulwinter', 'iceborn'].includes(id));
         const hasEnch = tone === 'support' || [...items].some((id) => ['moonstone', 'redemption', 'staff_water', 'ardent', 'mikaels', 'locket'].includes(id));
@@ -9380,6 +9476,7 @@
         }
         if (hasOnHit) {
           w.as += 84; w.swift += 62; w.ad += (canAD ? 48 : 0); w.ap += (canAP ? 42 : 0); w.omni += 28; w.ms += 18;
+          if (!hasCrit) w.crit = -50;
         }
         if (hasBruiser) {
           w.hp += 44; w.ad += (canAD && !hasAP ? 54 : 0); w.ap += (canAP && hasAP ? 46 : 0);
@@ -9402,12 +9499,13 @@
         } else {
           w.ms += 12;
         }
-        if (champ.id === 'yasuo' || champ.id === 'yone' || champ.id === 'tryndamere') {
+        if ((champ.id === 'yasuo' || champ.id === 'yone' || champ.id === 'tryndamere') && !hasOnHit) {
           w.crit += 24; w.as += 28; w.omni += 20;
         }
 
         const rankPool = (pool, count) => pool
           .filter((a) => !a.tagMask || (a.tagMask & excl) === 0)
+          .filter((a) => !(hasOnHit && !hasCrit && a.stat === 'crit'))
           .map((a) => ({ ...a, score: w[a.stat] || 10 }))
           .sort((a, b) => b.score - a.score)
           .slice(0, count);
@@ -9424,6 +9522,9 @@
         } else if (hasEnch && canHS) {
           tipEn = 'Heal & Shield Power (+25%) is the highest-value Prismatic shard for enchanters; stack Ability Haste on Gold/Silver tiers.';
           tipZh = '治療與護盾量（+25%）是軟輔最強稜鏡鐵砧；黃金／白銀層優先狂疊技能疾速與魔攻。';
+        } else if (hasOnHit && !hasCrit) {
+          tipEn = 'On-Hit builds scale off Attack Speed, Swiftness, and Omnivamp — skip Crit Chance/Crit Damage shards and stack AS or Penetration instead.';
+          tipZh = '特效流核心吃攻速、敏捷與全能吸血，請避開暴擊率／暴擊傷害碎片，優先拿攻速、跑速或雙穿屬性。';
         } else if (hasCrit) {
           tipEn = 'Critical Damage (+25%) multiplies every crit auto; pair with Armor Pen (+17.5%) if enemy tanks stack Armor.';
           tipZh = '暴擊傷害（+25%）是暴擊核心最高倍率稜鏡鐵砧；若敵方前排疊高物防則改優先 17.5% 物理穿透。';
