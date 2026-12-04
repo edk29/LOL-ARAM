@@ -1,0 +1,53 @@
+name: Auto-Update Patch & Meta Data
+
+on:
+  schedule:
+    # Runs daily at 04:00 UTC (12:00 HKT / TWT)
+    - cron: '0 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-data:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Setup Node.js (for JS syntax check)
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Fetch latest Riot Patch & LOL.PS stats
+        run: python3 scripts/auto_update_data.py
+
+      - name: Verify index.html JavaScript syntax
+        run: |
+          node -e '
+            const fs = require("fs");
+            const html = fs.readFileSync("index.html", "utf8");
+            const m = html.match(/<script>([\s\S]*?)<\/script>/);
+            if (!m) process.exit(1);
+            new Function(m[1]);
+            console.log("index.html JS syntax OK");
+          '
+
+      - name: Commit & push updated data if changed
+        run: |
+          if git diff --quiet index.html; then
+            echo "No data changes detected."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "chore(auto-update): sync latest Riot patch & LOL.PS meta stats ($(date -u +'%Y-%m-%d'))"
+          git push origin main

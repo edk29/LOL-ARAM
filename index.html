@@ -763,34 +763,66 @@
       color: var(--hx-text-secondary);
     }
 
+    .hx-badge-tier-op {
+      color: #fef08a;
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.28), rgba(168, 85, 247, 0.26));
+      border-color: rgba(251, 191, 36, 0.72);
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.22);
+      font-weight: 800;
+    }
+
     .hx-badge-tier-splus {
       color: #fbbf24;
-      background: rgba(251, 191, 36, 0.12);
-      border-color: rgba(251, 191, 36, 0.34);
+      background: rgba(251, 191, 36, 0.14);
+      border-color: rgba(251, 191, 36, 0.42);
     }
 
     .hx-badge-tier-s {
-      color: #0ac8b9;
-      background: rgba(10, 200, 185, 0.12);
-      border-color: rgba(10, 200, 185, 0.34);
+      color: #2dd4bf;
+      background: rgba(20, 184, 166, 0.14);
+      border-color: rgba(45, 212, 191, 0.38);
+    }
+
+    .hx-badge-tier-aplus {
+      color: #34d399;
+      background: rgba(52, 211, 153, 0.12);
+      border-color: rgba(52, 211, 153, 0.34);
     }
 
     .hx-badge-tier-a {
       color: #38bdf8;
       background: rgba(56, 189, 248, 0.12);
-      border-color: rgba(56, 189, 248, 0.3);
+      border-color: rgba(56, 189, 248, 0.32);
+    }
+
+    .hx-badge-tier-bplus {
+      color: #818cf8;
+      background: rgba(129, 140, 248, 0.13);
+      border-color: rgba(129, 140, 248, 0.34);
     }
 
     .hx-badge-tier-b {
       color: #cbd5e1;
       background: rgba(148, 163, 184, 0.14);
-      border-color: rgba(148, 163, 184, 0.34);
+      border-color: rgba(148, 163, 184, 0.32);
+    }
+
+    .hx-badge-tier-cplus {
+      color: #fdba74;
+      background: rgba(251, 146, 60, 0.12);
+      border-color: rgba(251, 146, 60, 0.32);
     }
 
     .hx-badge-tier-c {
       color: #fca5a5;
       background: rgba(248, 113, 113, 0.12);
       border-color: rgba(248, 113, 113, 0.32);
+    }
+
+    .hx-badge-tier-d {
+      color: #f87171;
+      background: rgba(220, 38, 38, 0.18);
+      border-color: rgba(239, 68, 68, 0.48);
     }
 
     .hx-badge-wr {
@@ -3185,6 +3217,192 @@
       .hx-inspector { flex-direction: column; gap: 10px; }
       .hx-compare-slots { grid-template-columns: 1fr; }
     }
+
+    /* Dual-Source Reference Bar (OP.GG + LOL.PS) */
+    .hx-source-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 9px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.08);
+    }
+    .hx-source-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--hx-text-muted);
+      text-transform: uppercase;
+    }
+    .hx-source-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(10, 18, 32, 0.72);
+      color: var(--hx-text-secondary);
+      transition: border-color 150ms ease, background 150ms ease, transform 150ms ease;
+    }
+    .hx-source-pill:hover {
+      border-color: var(--hx-gold-bright);
+      background: rgba(200, 170, 110, 0.12);
+      color: var(--hx-text-primary);
+      transform: translateY(-1px);
+    }
+    .hx-source-tag {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 4px;
+      letter-spacing: 0.04em;
+    }
+    .hx-source-pill.is-opgg .hx-source-tag {
+      background: rgba(83, 131, 232, 0.22);
+      color: #82b1ff;
+    }
+    .hx-source-pill.is-lolps .hx-source-tag {
+      background: rgba(16, 185, 129, 0.22);
+      color: #6ee7b7;
+    }
+    .hx-source-consensus {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #fde68a;
+      background: rgba(200, 170, 110, 0.16);
+      border: 1px solid rgba(200, 170, 110, 0.42);
+    }
+    /* Auto-Update Checker & Status Popover */
+    .hx-update-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+    .hx-update-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--hx-text-secondary);
+      background: rgba(10, 18, 32, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      cursor: pointer;
+      transition: border-color 150ms ease, background 150ms ease, color 150ms ease;
+    }
+    .hx-update-btn:hover {
+      border-color: var(--hx-gold-bright);
+      color: var(--hx-text-primary);
+      background: rgba(200, 170, 110, 0.12);
+    }
+    .hx-update-btn.has-update {
+      color: #fef08a;
+      border-color: rgba(251, 191, 36, 0.65);
+      background: rgba(251, 191, 36, 0.16);
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.22);
+    }
+    .hx-update-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 7px rgba(52, 211, 153, 0.7);
+      flex-shrink: 0;
+    }
+    .hx-update-btn.is-checking .hx-update-dot {
+      background: #38bdf8;
+      box-shadow: 0 0 7px rgba(56, 189, 248, 0.8);
+      animation: hxPulseDot 0.9s infinite ease-in-out;
+    }
+    .hx-update-btn.has-update .hx-update-dot {
+      background: #fbbf24;
+      box-shadow: 0 0 8px rgba(251, 191, 36, 0.9);
+      animation: hxPulseDot 1.2s infinite ease-in-out;
+    }
+    @keyframes hxPulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.55; }
+    }
+    .hx-update-popover {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      width: min(330px, 90vw);
+      padding: 14px 15px;
+      border-radius: 14px;
+      background: rgba(10, 17, 30, 0.96);
+      border: 1px solid rgba(200, 170, 110, 0.34);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(18px);
+      z-index: 90;
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .hx-update-popover.is-open {
+      display: flex;
+    }
+    .hx-update-pop-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--hx-gold-bright);
+    }
+    .hx-update-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--hx-text-secondary);
+    }
+    .hx-update-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 5px 8px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.035);
+    }
+    .hx-update-row strong {
+      color: var(--hx-text-primary);
+      font-family: var(--hx-font-mono);
+      font-size: 12px;
+    }
+    .hx-update-toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--hx-text-secondary);
+      padding: 4px 2px;
+    }
+    .hx-update-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 2px;
+    }
+    .hx-update-actions .hx-btn {
+      flex: 1;
+      justify-content: center;
+      padding: 7px 10px;
+      font-size: 12.5px;
+    }
   </style>
 </head>
 <body>
@@ -3236,6 +3454,13 @@
             <span><span id="favBtnLabel">Pool</span> (<span id="favCount">0</span>)</span>
           </button>
           <span id="patchTag" class="hx-patch-tag">PATCH 26.23</span>
+          <div class="hx-update-wrap">
+            <button id="autoUpdateBtn" class="hx-update-btn" type="button" aria-expanded="false" aria-haspopup="true">
+              <span class="hx-update-dot" aria-hidden="true"></span>
+              <span id="autoUpdateLabel">Auto-Sync</span>
+            </button>
+            <div id="updatePopover" class="hx-update-popover" role="dialog" aria-label="Auto-Update Status"></div>
+          </div>
         </div>
       </header>
 
@@ -5080,6 +5305,11 @@
       // Official OP.GG Patch 16.23 (26.23) ARAM: Mayhem Tier, ARAM Win Rate & Mayhem Rank (173 Champions)
       const ARAM_STATS = {"aatrox":["A","48.4%",143],"ahri":["S+","51.5%",17],"akali":["B","41.7%",153],"akshan":["A","48.7%",142],"alistar":["S+","51.0%",8],"ambessa":["S","46.9%",41],"amumu":["A","51.8%",115],"anivia":["B","48.3%",163],"annie":["A","50.7%",80],"aphelios":["A","51.3%",63],"ashe":["C","52.1%",173],"aurelion_sol":["S","51.5%",23],"aurora":["S","52.0%",50],"azir":["A","48.2%",78],"bard":["A","47.3%",104],"bel_veth":["S","52.6%",38],"blitzcrank":["B","50.0%",171],"brand":["A","49.6%",147],"braum":["A","49.6%",124],"briar":["A","52.1%",96],"caitlyn":["A","51.5%",70],"camille":["A","47.0%",98],"cassiopeia":["A","44.0%",117],"cho_gath":["B","51.5%",165],"corki":["S","50.3%",37],"darius":["A","51.0%",88],"diana":["A","48.7%",123],"dr_mundo":["S+","50.5%",13],"draven":["S","49.0%",55],"ekko":["S+","51.1%",16],"elise":["A","46.9%",95],"evelynn":["A","45.7%",92],"ezreal":["B","51.3%",170],"fiddlesticks":["A","51.6%",144],"fiora":["S","49.7%",31],"fizz":["A","49.6%",108],"galio":["S+","53.9%",11],"gangplank":["S","51.0%",32],"garen":["B","51.4%",159],"gnar":["A","52.5%",140],"gragas":["A","50.8%",122],"graves":["S","47.9%",25],"gwen":["S","50.6%",40],"hecarim":["A","48.6%",141],"heimerdinger":["A","53.4%",64],"hwei":["S","52.0%",26],"illaoi":["A","50.3%",116],"irelia":["A","52.2%",73],"ivern":["A","50.0%",66],"janna":["S","49.3%",27],"jarvan_iv":["B","47.5%",166],"jax":["A","52.8%",74],"jayce":["B","45.8%",157],"jhin":["B","50.8%",152],"jinx":["A","51.7%",69],"k_sante":["A","43.5%",139],"kai_sa":["B","48.9%",172],"kalista":["A","49.6%",67],"karma":["A","48.0%",148],"karthus":["B","48.2%",167],"kassadin":["S","45.8%",35],"katarina":["A","44.8%",133],"kayle":["S+","51.7%",5],"kayn":["A","46.9%",94],"kennen":["A","47.4%",137],"kha_zix":["A","42.6%",135],"kindred":["A","52.8%",128],"kled":["A","50.4%",86],"kog_maw":["A","50.5%",129],"leblanc":["B","44.7%",161],"lee_sin":["B","43.8%",168],"leona":["S","52.0%",28],"lillia":["S+","46.8%",12],"lissandra":["A","50.7%",112],"locke":["A","44.4%",150],"lucian":["A","48.4%",138],"lulu":["A","47.0%",118],"lux":["B","53.0%",162],"malphite":["B","49.6%",164],"malzahar":["A","49.5%",59],"maokai":["S","50.2%",34],"master_yi":["S+","52.8%",6],"mel":["A","49.9%",120],"milio":["S","51.4%",47],"miss_fortune":["A","52.7%",62],"mordekaiser":["A","53.2%",146],"morgana":["S+","50.7%",3],"naafiri":["A","43.9%",131],"nami":["A","50.4%",82],"nasus":["S","46.8%",43],"nautilus":["A","51.2%",56],"neeko":["B","50.9%",155],"nidalee":["B","51.2%",160],"nilah":["A","46.9%",75],"nocturne":["A","46.4%",105],"nunu_willump":["A","47.9%",151],"olaf":["A","52.6%",90],"orianna":["A","49.2%",101],"ornn":["A","49.4%",136],"pantheon":["S","49.1%",45],"poppy":["S","53.2%",36],"pyke":["B","45.3%",156],"qiyana":["A","45.2%",132],"quinn":["A","48.4%",110],"rakan":["A","49.4%",113],"rammus":["A","46.4%",102],"rek_sai":["A","50.6%",87],"rell":["S","52.7%",29],"renata_glasc":["A","49.8%",89],"renekton":["A","50.4%",125],"rengar":["S","45.2%",53],"riven":["A","45.7%",103],"rumble":["A","50.9%",85],"ryze":["S+","48.3%",9],"samira":["A","50.4%",121],"sejuani":["A","50.7%",106],"senna":["B","48.6%",154],"seraphine":["S","50.8%",21],"sett":["S+","52.3%",15],"shaco":["B","48.3%",169],"shen":["S","51.2%",48],"shyvana":["S","48.1%",44],"singed":["S","50.5%",39],"sion":["A","54.3%",77],"sivir":["A","49.5%",58],"skarner":["A","47.9%",97],"smolder":["A","45.8%",61],"sona":["S+","52.7%",7],"soraka":["A","51.0%",79],"swain":["A","50.1%",76],"sylas":["S","48.0%",51],"syndra":["S","48.1%",54],"tahm_kench":["S+","51.2%",4],"taliyah":["A","47.4%",93],"talon":["A","47.9%",83],"taric":["A","51.9%",68],"teemo":["S+","48.4%",2],"thresh":["S","49.7%",33],"tristana":["B","52.7%",158],"trundle":["S","51.0%",18],"tryndamere":["A","55.0%",57],"twisted_fate":["S+","51.9%",1],"twitch":["A","51.4%",149],"udyr":["A","48.4%",119],"urgot":["A","50.2%",130],"varus":["A","52.7%",127],"vayne":["S","47.9%",19],"veigar":["A","49.3%",126],"vel_koz":["S","53.5%",46],"vex":["A","51.0%",91],"vi":["A","50.0%",111],"viego":["S","49.7%",30],"viktor":["S","53.5%",24],"vladimir":["A","45.2%",114],"volibear":["S","50.2%",49],"warwick":["A","49.5%",99],"wukong":["A","52.8%",65],"xayah":["A","53.4%",107],"xerath":["A","50.8%",60],"xin_zhao":["S+","52.5%",10],"yasuo":["S+","53.6%",14],"yone":["A","52.5%",71],"yorick":["A","51.4%",100],"yunara":["S","49.1%",22],"yuumi":["S","46.8%",20],"zaahen":["S","53.1%",42],"zac":["A","47.5%",134],"zed":["A","45.3%",81],"zeri":["A","47.8%",84],"ziggs":["A","51.1%",109],"zilean":["A","48.4%",72],"zoe":["A","50.4%",145],"zyra":["S","51.8%",52]};
 
+      // Official LOL.PS Patch 26.23 ARAM: Mayhem Tier (S/A/B/C), ARAM Win Rate, PS Score & Rank (173 Champions)
+      const LOLPS_ARAM_DATA = {"Twisted Fate":["S",51.99,52.15,19],"Sona":["S",54.01,52.06,21],"Xin Zhao":["S",50.65,49.82,99],"Fiora":["S",48.45,48.16,146],"Kayle":["S",49.6,49.98,96],"Alistar":["S",52.22,51.08,46],"Teemo":["S",47.98,50.24,86],"Janna":["S",50.08,50.26,83],"Kassadin":["S",46.92,47.98,151],"Master Yi":["S",51.32,50.81,55],"Poppy":["S",53.64,51.32,34],"Morgana":["S",50.67,52.0,22],"Ryze":["S",47.83,49.17,124],"Ekko":["S",48.73,49.34,116],"Yuumi":["S",48.07,49.03,128],"Gwen":["S",50.18,49.66,108],"Milio":["S",52.4,50.94,51],"Galio":["S",54.97,52.91,7],"Bel'Veth":["S",49.38,48.84,134],"Lillia":["S",46.55,48.39,141],"Zaahen":["S",51.77,50.08,94],"Dr. Mundo":["S",49.48,49.67,106],"Viego":["S",49.0,49.41,114],"Ivern":["S",51.49,49.74,103],"Rell":["S",52.79,50.77,59],"Ahri":["S",50.38,51.58,28],"Tahm Kench":["S",51.64,50.56,68],"Vayne":["S",47.88,50.13,90],"Gangplank":["S",50.82,50.22,88],"Thresh":["S",48.95,50.34,78],"Miss Fortune":["S",52.47,53.22,5],"Viktor":["S",53.63,52.75,11],"Leona":["S",52.52,51.23,39],"Shaco":["S",48.53,50.05,95],"Graves":["A",46.89,49.2,123],"Yasuo":["A",51.87,51.31,35],"Sett":["A",51.88,50.95,50],"Ambessa":["A",45.84,47.56,157],"Nasus":["A",46.1,47.69,155],"Corki":["A",50.66,50.78,57],"Hwei":["A",54.18,52.44,13],"Malphite":["A",49.07,50.67,62],"Aurelion Sol":["A",51.85,51.42,32],"Maokai":["A",51.13,51.22,40],"Yunara":["A",47.92,49.72,104],"Rengar":["A",44.61,46.41,168],"Caitlyn":["A",52.09,52.87,8],"Lucian":["A",47.96,50.54,69],"Singed":["A",51.31,50.21,89],"Xerath":["A",52.34,52.87,9],"Pantheon":["A",49.81,50.57,67],"Shen":["A",52.3,51.19,43],"Seraphine":["A",50.74,51.57,29],"Aurora":["A",51.99,50.78,58],"Syndra":["A",48.23,49.83,98],"Jinx":["A",52.21,52.76,10],"Smolder":["A",44.08,47.8,154],"Ezreal":["A",53.15,53.57,1],"Karma":["A",48.0,50.12,91],"Tryndamere":["A",53.51,51.02,47],"Jhin":["A",50.87,52.45,12],"Zed":["A",45.66,48.28,144],"Nautilus":["A",51.62,51.25,37],"Malzahar":["A",49.28,50.37,77],"Irelia":["A",52.6,50.86,54],"Zyra":["A",51.9,51.73,26],"Shyvana":["A",47.15,47.82,153],"Draven":["A",46.87,48.61,138],"Sivir":["A",49.62,50.72,60],"Sylas":["A",48.69,50.38,75],"Vel'Koz":["A",54.71,53.54,2],"Katarina":["A",44.15,46.88,163],"Sion":["A",55.39,52.31,17],"Lulu":["A",48.25,49.8,100],"Taric":["A",52.5,50.1,93],"Brand":["A",49.49,50.99,48],"Rumble":["A",50.38,50.51,70],"Soraka":["A",50.73,50.45,73],"Azir":["A",47.93,48.86,133],"Swain":["A",49.7,50.8,56],"Senna":["A",49.26,50.98,49],"Yone":["A",51.46,51.5,31],"Zeri":["A",48.37,49.22,122],"Kalista":["A",50.14,50.45,72],"Varus":["A",53.8,53.4,3],"Zilean":["A",48.17,49.67,105],"Aphelios":["A",50.29,50.25,85],"Wukong":["A",53.87,51.92,23],"Twitch":["A",50.79,51.29,36],"Fizz":["A",49.35,49.66,107],"Jayce":["A",46.98,49.63,110],"Jax":["A",52.07,51.09,45],"Hecarim":["A",48.0,48.06,149],"Orianna":["A",49.47,50.7,61],"Nilah":["A",45.02,46.75,165],"Heimerdinger":["A",52.7,51.9,24],"Annie":["A",50.29,50.24,87],"Volibear":["A",49.46,49.37,115],"Xayah":["A",52.61,52.37,15],"Talon":["A",47.86,48.32,143],"Ziggs":["A",51.92,52.32,16],"Trundle":["A",51.5,50.63,65],"Veigar":["A",48.55,50.63,64],"Nidalee":["A",52.29,52.43,14],"Rek'Sai":["A",53.06,50.31,80],"Nami":["A",50.92,50.61,66],"Taliyah":["B",48.93,49.9,97],"Renata Glasc":["B",48.73,49.5,113],"Lux":["B",53.42,53.35,4],"Amumu":["B",51.65,50.93,52],"Mel":["B",48.99,50.25,84],"Vladimir":["B",44.79,46.89,162],"Kai'Sa":["B",48.42,51.19,42],"Kayn":["B",46.23,47.42,158],"Karthus":["B",48.57,49.53,112],"Darius":["B",50.76,50.33,79],"Kog'Maw":["B",50.42,51.21,41],"Samira":["B",48.53,49.08,127],"Pyke":["B",45.59,48.45,140],"Tristana":["B",51.66,52.1,20],"Ashe":["B",52.21,52.93,6],"Gragas":["B",52.41,51.34,33],"Bard":["B",47.14,48.72,136],"Olaf":["B",52.26,50.48,71],"Udyr":["B",50.52,49.14,126],"Zoe":["B",50.97,50.86,53],"Vex":["B",50.85,50.44,74],"Blitzcrank":["B",51.21,52.2,18],"Lissandra":["B",51.15,50.67,63],"Kha'Zix":["B",43.38,46.52,166],"Kled":["B",51.21,49.28,120],"Skarner":["B",50.56,49.3,119],"Vi":["B",49.24,49.3,118],"Rammus":["B",46.31,47.35,160],"Fiddlesticks":["B",52.54,51.64,27],"Ornn":["B",48.52,48.99,131],"Cho'Gath":["B",50.85,51.16,44],"Camille":["B",47.54,48.19,145],"Diana":["B",48.34,48.8,135],"Briar":["B",50.88,49.25,121],"Nocturne":["B",44.5,46.75,164],"Zac":["B",46.97,48.15,147],"Warwick":["B",47.64,48.0,150],"Kindred":["B",53.09,51.8,25],"Mordekaiser":["B",52.51,51.54,30],"Lee Sin":["B",43.79,47.59,156],"Braum":["B",49.92,49.64,109],"Sejuani":["B",50.08,49.32,117],"Evelynn":["B",44.05,46.15,172],"Riven":["B",45.46,47.06,161],"Locke":["B",43.1,46.33,171],"Illaoi":["B",48.64,49.02,129],"Rakan":["C",49.69,49.55,111],"Akali":["C",40.96,45.9,173],"Gnar":["C",51.2,50.28,82],"Elise":["C",47.18,47.97,152],"Urgot":["C",49.71,49.01,130],"Aatrox":["C",48.33,48.92,132],"Nunu & Willump":["C",47.1,48.33,142],"Akshan":["C",47.46,48.08,148],"Quinn":["C",47.57,48.61,139],"LeBlanc":["C",45.62,48.63,137],"Anivia":["C",48.42,50.11,92],"Renekton":["C",50.17,49.8,101],"Cassiopeia":["C",43.01,46.34,170],"K'Sante":["C",43.68,46.39,169],"Neeko":["C",50.65,51.23,38],"Qiyana":["C",45.6,47.41,159],"Jarvan IV":["C",48.67,49.75,102],"Garen":["C",50.34,50.3,81],"Naafiri":["C",44.21,46.47,167],"Kennen":["C",48.0,49.14,125],"Yorick":["C",52.87,50.38,76]};
+      // Official LOL.PS Patch 26.23 KR Emerald+ Summoner's Rift Top Lane [WR, PS Score, Pick%, Ban%]
+      const LOLPS_SR_TOP = {"Gangplank":[51.58,56.55,5.62,26.79],"Malphite":[51.62,55.46,6.51,16.37],"Irelia":[50.96,54.96,6.11,25.27],"Jax":[49.79,54.4,8.54,13.63],"Darius":[51.73,54.29,4.65,8.99],"Olaf":[50.81,53.73,5.29,6.84],"Fiora":[50.69,52.73,4.84,4.62],"Camille":[50.86,52.67,5.26,0.94],"Singed":[52.45,52.27,2.11,0.66],"Poppy":[52.57,52.22,1.28,8.18],"Sion":[51.46,52.09,4.18,0.74],"Warwick":[52.12,51.96,1.53,0.61],"Zaahen":[51.15,51.74,3.94,0.85],"Pantheon":[50.92,51.65,3.54,4.46],"Aatrox":[49.86,51.6,6.84,3.61],"Renekton":[49.82,51.6,6.32,4.98],"Kennen":[50.83,51.56,2.87,2.33],"Sett":[51.17,51.49,3.48,0.87],"Teemo":[50.86,51.49,3.33,6.38],"Ornn":[51.42,51.31,2.6,0.14],"Lissandra":[53.52,51.27,0.57,2.36],"Gnar":[49.93,51.2,5.16,2.75],"Kled":[51.5,51.05,1.7,0.68],"Mordekaiser":[50.41,50.76,3.48,2.27],"Tryndamere":[51.03,50.66,2.16,1.1],"Yone":[48.73,50.37,9.52,15.8],"Volibear":[50.38,50.24,3.43,1.23],"Akali":[49.49,50.16,3.96,21.14],"Garen":[50.23,50.15,3.18,1.4],"Quinn":[51.61,50.02,0.72,0.48],"Anivia":[51.87,49.71,0.78,2.31],"Zed":[51.0,49.54,0.67,25.8],"Riven":[50.4,49.45,1.55,0.16],"Shen":[50.55,49.31,1.86,0.21],"Illaoi":[50.04,49.22,1.85,1.84],"Urgot":[50.79,49.17,1.14,0.16],"Nasus":[49.65,49.07,2.39,3.58],"Jayce":[47.89,49.04,9.69,18.52],"Kayle":[50.77,49.02,1.25,0.28],"Heimerdinger":[50.01,48.66,1.16,2.35],"Gragas":[49.45,48.64,2.57,0.36],"Wukong":[50.23,48.35,0.85,6.57],"Zac":[50.83,48.19,0.71,0.77],"K'Sante":[47.9,47.82,7.73,4.16],"Dr. Mundo":[49.07,47.52,2.87,0.49],"Gwen":[49.21,47.42,2.4,0.81],"Maokai":[50.23,47.36,0.89,0.19],"Cho'Gath":[49.7,47.26,1.04,1.32],"Tahm Kench":[50.01,46.9,0.83,0.46],"Yorick":[49.1,46.85,2.53,4.97],"Sylas":[49.02,46.64,1.77,25.81],"Vladimir":[49.34,46.47,1.14,0.56],"Rumble":[48.58,46.42,2.4,1.6],"Ambessa":[47.93,46.12,5.69,2.57],"Aurora":[49.85,46.08,0.54,0.68],"Yasuo":[48.29,45.89,2.47,19.57],"Ryze":[49.02,45.69,0.94,0.55],"Swain":[49.43,45.21,0.53,1.16],"Trundle":[48.56,43.45,0.81,0.14],"Vayne":[46.58,40.89,2.09,2.58],"Varus":[47.06,40.51,0.75,1.03],"Corki":[46.62,38.99,0.62,1.6],"Master Yi":[46.24,32.82,0.51,2.97]};
+
 
       // Build complete 173-champion object list (with Summoner's Rift multi-role flex data)
       const CHAMPIONS = ROSTER_RAW.map(([name, title, lane, archKey, tier, winRate, skillStr, aliasStr]) => {
@@ -5951,11 +6181,58 @@
       }
 
       function getTierClass(tier) {
+        if (tier === 'OP') return 'hx-badge-tier-op';
         if (tier === 'S+') return 'hx-badge-tier-splus';
         if (tier === 'S') return 'hx-badge-tier-s';
+        if (tier === 'A+') return 'hx-badge-tier-aplus';
         if (tier === 'A') return 'hx-badge-tier-a';
+        if (tier === 'B+') return 'hx-badge-tier-bplus';
         if (tier === 'B') return 'hx-badge-tier-b';
-        return 'hx-badge-tier-c';
+        if (tier === 'C+') return 'hx-badge-tier-cplus';
+        if (tier === 'C') return 'hx-badge-tier-c';
+        return 'hx-badge-tier-d';
+      }
+
+      // 10-grade granular tier scale: OP > S+ > S > A+ > A > B+ > B > C+ > C > D
+      // Combines OP.GG tier/WR with LOL.PS Patch 26.23 tier/WR/PS Score
+      function computeGranularTier(champ, isAram, laneEntry = null) {
+        const baseMap = { 'S+': 90, S: 80, A: 68, B: 55, C: 42 };
+        const lolpsMap = { S: 90, A: 72, B: 56, C: 40 };
+        const rawOpggTier = isAram ? champ.aramTier : (laneEntry ? laneEntry.tier : champ.tier);
+        const rawOpggWr = parseFloat(String(isAram ? champ.aramWinRate : (laneEntry ? laneEntry.winRate : champ.winRate) || '50').replace('%', '')) || 50;
+        let score = baseMap[rawOpggTier] ?? 55;
+        let blendedWr = rawOpggWr;
+
+        if (isAram) {
+          const lp = LOLPS_ARAM_DATA[champ.name];
+          if (lp) {
+            const lpBase = lolpsMap[lp[0]] ?? 56;
+            blendedWr = (rawOpggWr + lp[1]) / 2;
+            score = score * 0.45 + lpBase * 0.45 + (lp[2] - 50) * 3.0 + (blendedWr - 50) * 3.2;
+          } else {
+            score = score + (rawOpggWr - 50) * 3.5;
+          }
+        } else {
+          const lane = laneEntry ? laneEntry.lane : champ.primaryLane;
+          const lpTop = lane === 'TOP' ? LOLPS_SR_TOP[champ.name] : null;
+          if (lpTop) {
+            blendedWr = (rawOpggWr + lpTop[0]) / 2;
+            score = score * 0.65 + (50 + (lpTop[1] - 50) * 4.5) * 0.35 + (blendedWr - 50) * 3.5;
+          } else {
+            score = score + (rawOpggWr - 50) * 4.2;
+          }
+        }
+
+        if (score >= 92) return { tier: 'OP', score: Math.round(score), blendedWr };
+        if (score >= 83) return { tier: 'S+', score: Math.round(score), blendedWr };
+        if (score >= 76) return { tier: 'S',  score: Math.round(score), blendedWr };
+        if (score >= 70) return { tier: 'A+', score: Math.round(score), blendedWr };
+        if (score >= 63) return { tier: 'A',  score: Math.round(score), blendedWr };
+        if (score >= 57) return { tier: 'B+', score: Math.round(score), blendedWr };
+        if (score >= 50) return { tier: 'B',  score: Math.round(score), blendedWr };
+        if (score >= 44) return { tier: 'C+', score: Math.round(score), blendedWr };
+        if (score >= 37) return { tier: 'C',  score: Math.round(score), blendedWr };
+        return { tier: 'D', score: Math.round(score), blendedWr };
       }
 
       // ============================================================
@@ -6012,7 +6289,8 @@
         modeSRLabelEl.textContent = zh ? '召喚峽谷' : "Summoner's Rift";
         modeARAMLabelEl.textContent = zh ? '隨機單中：大混戰增幅' : 'ARAM: Mayhem Augments';
         favBtnLabelEl.textContent = zh ? '收藏池' : 'Pool';
-        patchTagEl.textContent = zh ? '版本 26.23' : 'PATCH 26.23';
+        patchTagEl.textContent = `OP.GG × LOL.PS · ${typeof APP_BUILD_META !== 'undefined' ? APP_BUILD_META.patch : '26.23'}`;
+        if (typeof renderAutoUpdateUI === 'function') renderAutoUpdateUI();
         favDrawerTitleEl.textContent = zh ? '已收藏英雄池' : 'Saved Champion Pool';
         favDrawerHintEl.textContent = zh ? '點擊任意英雄即可快速查看出裝' : 'Click any champion for instant lookup';
 
@@ -6214,8 +6492,9 @@
             `<span class="hx-badge ${li === 0 ? '' : 'hx-badge-flex'}">${escapeHtml(getLaneShort(le.lane))}</span>`
           ).join('');
           const dispEntry = (!isAram && state.laneFilter !== 'ALL') ? getLaneEntry(c, state.laneFilter) : null;
-          const dispTier = isAram ? c.aramTier : (dispEntry ? dispEntry.tier : c.tier);
-          const dispWr = isAram ? c.aramWinRate : (dispEntry ? dispEntry.winRate : c.winRate);
+          const dispTierInfo = computeGranularTier(c, isAram, dispEntry);
+          const dispTier = dispTierInfo.tier;
+          const dispWr = `${dispTierInfo.blendedWr.toFixed(1)}%`;
           return `<button type="button" class="hx-drop-item ${hl}" data-champ="${c.id}" role="option" aria-selected="${idx === state.highlightIdx}">
             <div class="hx-drop-left">
               ${renderChampAvatar(c, 'hx-drop-avatar', 36)}
@@ -9117,8 +9396,50 @@
           state.inspectedItemId = build.core[0];
         }
 
-        const activeTier = isAram ? champ.aramTier : laneEntry.tier;
-        const activeWinRate = isAram ? champ.aramWinRate : laneEntry.winRate;
+        const opggTier = isAram ? champ.aramTier : laneEntry.tier;
+        const tierInfo = computeGranularTier(champ, isAram, laneEntry);
+        const activeTier = tierInfo.tier;
+        const opggWinRate = isAram ? champ.aramWinRate : laneEntry.winRate;
+        const lolpsAram = LOLPS_ARAM_DATA[champ.name] || null;
+        const lolpsTop = (!isAram && laneEntry && laneEntry.lane === 'TOP') ? (LOLPS_SR_TOP[champ.name] || null) : null;
+        const opggWrNum = parseFloat(String(opggWinRate || '50').replace('%', ''));
+        const lolpsWrNum = isAram ? (lolpsAram ? lolpsAram[1] : null) : (lolpsTop ? lolpsTop[0] : null);
+        const activeWinRate = (lolpsWrNum !== null && !Number.isNaN(opggWrNum))
+          ? `${((opggWrNum + lolpsWrNum) / 2).toFixed(1)}%`
+          : opggWinRate;
+        const opggSlug = champ.name.toLowerCase().replace(/[^a-z0-9]/g, '');
+        const opggLaneSlug = { TOP: 'top', JGL: 'jungle', MID: 'mid', ADC: 'adc', SUP: 'support' }[laneEntry?.lane || 'MID'] || 'mid';
+        const opggUrl = isAram
+          ? `https://www.op.gg/modes/aram/${opggSlug}/build`
+          : `https://www.op.gg/champions/${opggSlug}/build/${opggLaneSlug}`;
+        const lolpsUrl = isAram ? 'https://lol.ps/en/aram-mayhem' : 'https://lol.ps/en/statistics';
+        const isDualS = isAram && lolpsAram && (opggTier === 'S+' || opggTier === 'S') && lolpsAram[0] === 'S';
+        const dualSourceBarHtml = `
+          <div class="hx-source-bar" aria-label="${zh ? '雙數據源交叉參考' : 'Dual-Source Stats Reference'}">
+            <span class="hx-source-label">${zh ? '雙站數據' : 'Sources'}</span>
+            <a class="hx-source-pill is-opgg" href="${opggUrl}" target="_blank" rel="noopener noreferrer">
+              <span class="hx-source-tag">OP.GG</span>
+              <span>${escapeHtml(opggTier)} · ${escapeHtml(opggWinRate)}</span>
+            </a>
+            ${isAram && lolpsAram ? `
+              <a class="hx-source-pill is-lolps" href="${lolpsUrl}" target="_blank" rel="noopener noreferrer">
+                <span class="hx-source-tag">LOL.PS</span>
+                <span>${escapeHtml(lolpsAram[0])} · PS ${lolpsAram[2].toFixed(1)} · ${lolpsAram[1].toFixed(1)}%</span>
+              </a>
+            ` : (lolpsTop ? `
+              <a class="hx-source-pill is-lolps" href="${lolpsUrl}" target="_blank" rel="noopener noreferrer">
+                <span class="hx-source-tag">LOL.PS</span>
+                <span>PS ${lolpsTop[1].toFixed(1)} · ${lolpsTop[0].toFixed(1)}% · ${zh ? '選率' : 'PR'} ${lolpsTop[2].toFixed(1)}%</span>
+              </a>
+            ` : `
+              <a class="hx-source-pill is-lolps" href="${lolpsUrl}" target="_blank" rel="noopener noreferrer">
+                <span class="hx-source-tag">LOL.PS</span>
+                <span>${zh ? '查看韓服統計 ↗' : 'KR Meta Stats ↗'}</span>
+              </a>
+            `)}
+            ${isDualS ? `<span class="hx-source-consensus">★ ${zh ? '雙站 S 級共識' : 'Dual-S Consensus'}</span>` : ''}
+          </div>
+        `;
         const activeRoleLabel = isAram
           ? getChampRole(champ)
           : (zh ? (ZH_TW.roles[laneEntry.role] || laneEntry.role) : laneEntry.role);
@@ -9237,9 +9558,10 @@
                       ${isAram ? '' : `<span class="hx-badge">${getLaneSvg(laneEntry.lane)} ${escapeHtml(getLaneLabel(laneEntry.lane))}</span>`}
                       <span class="hx-badge">${escapeHtml(activeRoleLabel)}</span>
                       <span class="hx-badge ${getTierClass(activeTier)}">${zh ? `強度 ${activeTier}` : `Tier ${activeTier}`}</span>
-                      <span class="hx-badge hx-badge-wr">${zh ? `勝率 ${activeWinRate}` : `WR ${activeWinRate}`}</span>
+                      <span class="hx-badge hx-badge-wr" title="${lolpsWrNum !== null ? (zh ? 'OP.GG 與 LOL.PS 綜合平均勝率' : 'Blended OP.GG + LOL.PS Win Rate') : 'OP.GG Win Rate'}">${zh ? (lolpsWrNum !== null ? `綜合勝率 ${activeWinRate}` : `勝率 ${activeWinRate}`) : (lolpsWrNum !== null ? `Blended WR ${activeWinRate}` : `WR ${activeWinRate}`)}</span>
                       ${isAram && champ.aramRank ? `<span class="hx-badge">${zh ? `大混戰 #${champ.aramRank}` : `Mayhem #${champ.aramRank}`}</span>` : ''}
                     </div>
+                    ${dualSourceBarHtml}
                   </div>
                 </div>
                 <div class="hx-header-actions">
@@ -10110,6 +10432,184 @@
       });
 
       // ============================================================
+      // 9b. AUTO-UPDATE ENGINE (Riot Data Dragon + GitHub Sync)
+      // ============================================================
+      const APP_BUILD_META = {"patch":"26.23","ddragon":"16.23.1","updatedAt":"2026-12-04T02:45:00Z","repo":"edk29/LOL-ARAM"};
+      const AUTO_UPDATE_STORAGE_KEY = 'hx_auto_update_enabled';
+      const updateState = {
+        enabled: localStorage.getItem(AUTO_UPDATE_STORAGE_KEY) !== 'false',
+        checking: false,
+        hasNewCommit: false,
+        hasNewPatch: false,
+        liveDdragon: null,
+        livePatch: null,
+        latestCommitSha: null,
+        latestCommitDate: null,
+        lastCheckedAt: null,
+        error: null
+      };
+
+      const autoUpdateBtn = document.getElementById('autoUpdateBtn');
+      const autoUpdateLabel = document.getElementById('autoUpdateLabel');
+      const updatePopover = document.getElementById('updatePopover');
+
+      function formatShortTime(isoStr) {
+        if (!isoStr) return '—';
+        try {
+          const d = new Date(isoStr);
+          if (Number.isNaN(d.getTime())) return isoStr;
+          return d.toLocaleString(isZh() ? 'zh-TW' : 'en-US', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
+        } catch (_) {
+          return isoStr;
+        }
+      }
+
+      function renderAutoUpdateUI() {
+        const zh = isZh();
+        const hasUpdate = updateState.hasNewCommit || updateState.hasNewPatch;
+        if (autoUpdateBtn) {
+          autoUpdateBtn.classList.toggle('is-checking', updateState.checking);
+          autoUpdateBtn.classList.toggle('has-update', !updateState.checking && hasUpdate);
+        }
+        if (autoUpdateLabel) {
+          if (updateState.checking) {
+            autoUpdateLabel.textContent = zh ? '檢查更新中…' : 'Checking…';
+          } else if (hasUpdate) {
+            autoUpdateLabel.textContent = zh ? '發現新版本 ↻' : 'Update Ready ↻';
+          } else {
+            autoUpdateLabel.textContent = zh ? '自動更新' : 'Auto-Sync';
+          }
+        }
+        if (!updatePopover) return;
+        const livePatchText = updateState.livePatch
+          ? `${updateState.livePatch} (${updateState.liveDdragon})`
+          : (updateState.checking ? (zh ? '查詢中…' : 'Checking…') : `${APP_BUILD_META.patch} (${APP_BUILD_META.ddragon})`);
+        const repoStatus = updateState.hasNewCommit
+          ? (zh ? `有新版本 (${updateState.latestCommitSha})` : `New build (${updateState.latestCommitSha})`)
+          : (updateState.latestCommitSha
+            ? (zh ? `已是最新 (${updateState.latestCommitSha})` : `Up to date (${updateState.latestCommitSha})`)
+            : (updateState.error ? (zh ? '離線 / 稍後重試' : 'Offline / Retry later') : (zh ? '尚未檢查' : 'Pending')));
+        updatePopover.innerHTML = `
+          <div class="hx-update-pop-head">
+            <span>⚡ ${zh ? '自動更新與資料同步' : 'Auto-Update & Data Sync'}</span>
+            <span style="font-size:11px; color:var(--hx-text-muted); font-weight:600;">${zh ? '每日 12:00 自動同步' : 'Daily 04:00 UTC'}</span>
+          </div>
+          <div class="hx-update-rows">
+            <div class="hx-update-row">
+              <span>${zh ? '本頁資料版本' : 'Current Data'}</span>
+              <strong>Patch ${escapeHtml(APP_BUILD_META.patch)}</strong>
+            </div>
+            <div class="hx-update-row">
+              <span>${zh ? 'Riot 線上最新版本' : 'Live Riot Patch'}</span>
+              <strong>${escapeHtml(livePatchText)}</strong>
+            </div>
+            <div class="hx-update-row">
+              <span>${zh ? 'GitHub 雲端狀態' : 'GitHub Sync'}</span>
+              <strong style="color:${updateState.hasNewCommit ? '#fbbf24' : '#34d399'};">${escapeHtml(repoStatus)}</strong>
+            </div>
+            <div class="hx-update-row">
+              <span>${zh ? '上次同步 / 檢查' : 'Synced / Checked'}</span>
+              <strong>${escapeHtml(formatShortTime(updateState.lastCheckedAt || APP_BUILD_META.updatedAt))}</strong>
+            </div>
+          </div>
+          <label class="hx-update-toggle-row">
+            <span>${zh ? '每 30 分鐘自動檢查更新' : 'Auto-check every 30 min'}</span>
+            <input type="checkbox" id="autoUpdateToggle" ${updateState.enabled ? 'checked' : ''} style="accent-color:#C8AA6E; width:16px; height:16px; cursor:pointer;" />
+          </label>
+          <div class="hx-update-actions">
+            <button type="button" id="checkUpdateNowBtn" class="hx-btn">${zh ? '立即檢查更新' : 'Check Now'}</button>
+            ${hasUpdate ? `<button type="button" id="applyUpdateReloadBtn" class="hx-btn hx-btn-primary">${zh ? '立即重新整理套用 ↻' : 'Reload to Update ↻'}</button>` : ''}
+          </div>
+        `;
+      }
+
+      async function checkForLiveUpdates({ silent = true } = {}) {
+        if (updateState.checking) return;
+        updateState.checking = true;
+        updateState.error = null;
+        renderAutoUpdateUI();
+        try {
+          const [ddRes, ghRes] = await Promise.allSettled([
+            fetch('https://ddragon.leagueoflegends.com/api/versions.json', { cache: 'no-store' }),
+            fetch(`https://api.github.com/repos/${APP_BUILD_META.repo}/commits/main`, { cache: 'no-store' })
+          ]);
+          if (ddRes.status === 'fulfilled' && ddRes.value.ok) {
+            const versions = await ddRes.value.json();
+            if (Array.isArray(versions) && versions[0]) {
+              const dd = String(versions[0]);
+              const parts = dd.split('.');
+              const major = parseInt(parts[0], 10);
+              const dispMajor = (!Number.isNaN(major) && major >= 15 && major <= 19) ? major + 10 : major;
+              updateState.liveDdragon = dd;
+              updateState.livePatch = `${dispMajor}.${parts[1] || '1'}`;
+              updateState.hasNewPatch = updateState.livePatch !== APP_BUILD_META.patch;
+            }
+          }
+          if (ghRes.status === 'fulfilled' && ghRes.value.ok) {
+            const commit = await ghRes.value.json();
+            if (commit && commit.sha) {
+              updateState.latestCommitSha = commit.sha.slice(0, 7);
+              const cDate = commit.commit?.committer?.date || commit.commit?.author?.date;
+              updateState.latestCommitDate = cDate || null;
+              if (cDate) {
+                const remoteTs = Date.parse(cDate);
+                const localTs = Date.parse(APP_BUILD_META.updatedAt);
+                updateState.hasNewCommit = !Number.isNaN(remoteTs) && !Number.isNaN(localTs) && remoteTs > localTs + 120000;
+              }
+            }
+          }
+          updateState.lastCheckedAt = new Date().toISOString();
+          if (!silent) {
+            const zh = isZh();
+            if (updateState.hasNewCommit || updateState.hasNewPatch) {
+              showToast(zh ? '發現新版本資料！點擊「立即重新整理套用」即可更新' : 'New update available! Click Reload to apply.');
+            } else {
+              showToast(zh ? `目前已是最新版本（Patch ${APP_BUILD_META.patch}）` : `Already on latest version (Patch ${APP_BUILD_META.patch})`);
+            }
+          }
+        } catch (err) {
+          updateState.error = String(err || 'Network error');
+        } finally {
+          updateState.checking = false;
+          renderAutoUpdateUI();
+        }
+      }
+
+      if (autoUpdateBtn && updatePopover) {
+        autoUpdateBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const willOpen = !updatePopover.classList.contains('is-open');
+          updatePopover.classList.toggle('is-open', willOpen);
+          autoUpdateBtn.setAttribute('aria-expanded', String(willOpen));
+          if (willOpen) renderAutoUpdateUI();
+        });
+        updatePopover.addEventListener('click', (e) => {
+          if (e.target.closest('#checkUpdateNowBtn')) {
+            checkForLiveUpdates({ silent: false });
+          } else if (e.target.closest('#applyUpdateReloadBtn')) {
+            const url = new URL(window.location.href);
+            url.searchParams.set('_v', String(Date.now()));
+            window.location.replace(url.toString());
+          }
+        });
+        updatePopover.addEventListener('change', (e) => {
+          if (e.target && e.target.id === 'autoUpdateToggle') {
+            updateState.enabled = !!e.target.checked;
+            localStorage.setItem(AUTO_UPDATE_STORAGE_KEY, String(updateState.enabled));
+            showToast(isZh()
+              ? (updateState.enabled ? '已開啟每 30 分鐘自動檢查更新' : '已關閉自動檢查更新')
+              : (updateState.enabled ? 'Auto-update checks enabled (30m)' : 'Auto-update checks paused'));
+          }
+        });
+        document.addEventListener('click', (e) => {
+          if (!e.target.closest('.hx-update-wrap')) {
+            updatePopover.classList.remove('is-open');
+            autoUpdateBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      // ============================================================
       // 10. INIT
       // ============================================================
       renderStaticChrome();
@@ -10119,6 +10619,13 @@
       renderFullRoster();
       renderFavorites();
       renderWorkspace();
+      renderAutoUpdateUI();
+      if (updateState.enabled) {
+        setTimeout(() => checkForLiveUpdates({ silent: true }), 1200);
+        setInterval(() => {
+          if (updateState.enabled) checkForLiveUpdates({ silent: true });
+        }, 30 * 60 * 1000);
+      }
     })();
   </script>
 </body>
