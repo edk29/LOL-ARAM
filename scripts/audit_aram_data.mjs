@@ -31,6 +31,11 @@ if (!scriptMatch) {
 const code = scriptMatch[1].replace(/\/\/ 10\. INIT[\s\S]*$/, `
   globalThis.__AUDIT__ = {
     CHAMPIONS,
+    AUGMENTS,
+    ITEMS,
+    ZH_TW,
+    WOD_ITEM_REASONS,
+    getBuildCoreAp,
     getChampionBuilds,
     getRecommendedAnvils,
     getChampAllPlaystyleAugments,
@@ -161,6 +166,24 @@ for (const champ of A.CHAMPIONS) {
           detail: `鬼索/特效流推薦了「狂暴一擊」（扣除攻速轉暴傷會廢掉特效流核心）`
         });
       }
+
+      const rawEnEff = (A.AUGMENTS[item.id]?.effect || '').toLowerCase();
+      const isAllySupport = /heal and shield power|heal & shield power|shielding an ally|healing or shielding|used on an ally|blesses them|lowest health ally|allied champion|nearby allies/.test(rawEnEff);
+      if (!isAllySupport && /團隊治療與護盾|保排與續戰/.test(comment)) {
+        issues.push({
+          type: '傷害卡套用到保護模板',
+          target: `${champName} [${buildName}] - ${augName}`,
+          detail: `非團隊保護卡卻套用了保護評語：「${comment}」`
+        });
+      }
+
+      if ((item.id === 'eureka' || item.id === 'aram_bigbrain') && A.getBuildCoreAp(build) < 120 && !coreIds.includes('rabadons')) {
+        issues.push({
+          type: '低魔攻流派誤推高魔攻轉換卡',
+          target: `${champName} [${buildName}] - ${augName}`,
+          detail: `核心裝魔攻僅 ${A.getBuildCoreAp(build)} AP，卻推薦了「${augName}」`
+        });
+      }
     });
 
     for (const [comment, names] of commentMap.entries()) {
@@ -174,6 +197,33 @@ for (const champ of A.CHAMPIONS) {
       }
     }
   });
+}
+
+// 檢查 3：命定武器（WOD_ITEM_REASONS）屬性文案與裝備實際數值一致
+for (const [itemId, copy] of Object.entries(A.WOD_ITEM_REASONS || {})) {
+  const item = A.ITEMS[itemId];
+  if (!item) continue;
+  const statsText = (item.stats || []).join(' ');
+  const hasHealth = /\bHealth\b/i.test(statsText);
+  if (!hasHealth && (/(^|[、，＋+\s\d])生命(?!偷取)/.test(copy.zh || '') || /(?<!Max-)\bHP\b/i.test(copy.en || ''))) {
+    issues.push({
+      type: '命定武器屬性與評語不符',
+      target: `WOD_ITEM_REASONS.${itemId} (${A.getItemName(itemId)})`,
+      detail: `裝備無生命數值 (${statsText})，但評語提及生命：「${copy.zh}」`
+    });
+  }
+}
+
+// 檢查 4：ZH_TW.augments 翻譯缺字／漏數值檢查
+for (const [augId, entry] of Object.entries(A.ZH_TW?.augments || {})) {
+  const eff = entry?.effect || '';
+  if (/衰減至。|替換為。/.test(eff)) {
+    issues.push({
+      type: '增幅描述缺字或漏數值',
+      target: `ZH_TW.augments.${augId} (${entry?.name || augId})`,
+      detail: `描述出現疑似漏字：「${eff}」`
+    });
+  }
 }
 
 console.log(`📊 掃描範圍：${A.CHAMPIONS.length} 位英雄 / ${totalBuilds} 套大混戰流派 / ${totalAugs} 張推薦增幅`);
