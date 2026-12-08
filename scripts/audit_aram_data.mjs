@@ -36,6 +36,7 @@ const code = scriptMatch[1].replace(/\/\/ 10\. INIT[\s\S]*$/, `
     ZH_TW,
     WOD_ITEM_REASONS,
     getBuildCoreAp,
+    getWeaponOfDestinyItems,
     getChampionBuilds,
     getRecommendedAnvils,
     getChampAllPlaystyleAugments,
@@ -115,6 +116,48 @@ for (const champ of A.CHAMPIONS) {
           target: `${champName} [${buildName}]`,
           detail: `偵測到純鬼索/特效流派，但屬性鐵砧推薦了「暴擊率 / 暴擊傷害」(${anvilNames})`
         });
+      }
+    }
+
+    // 檢查 1B：命定武器（可選穿透裝或情境高成長裝，不強制等於核心首件）必須符合流派傷害屬性，且具備評語
+    const wodPicks = A.getWeaponOfDestinyItems(champ, build);
+    const wod1 = wodPicks[0];
+    if (wod1 && A.ITEMS[wod1]) {
+      const wodStats = (A.ITEMS[wod1].stats || []).join(' ');
+      const coreStats = coreIds.map((id) => (A.ITEMS[id]?.stats || []).join(' ')).join(' ');
+      const hasApCore = /Ability Power/i.test(coreStats);
+      const hasAdCore = /Attack Damage/i.test(coreStats);
+      const wodIsPureAp = /Ability Power/i.test(wodStats) && !/Attack Damage/i.test(wodStats);
+      const wodIsPureAd = /Attack Damage/i.test(wodStats) && !/Ability Power/i.test(wodStats);
+      if (wodIsPureAp && hasAdCore && !hasApCore) {
+        issues.push({
+          type: '首選命定武器與流派屬性衝突',
+          target: `${champName} [${buildName}]`,
+          detail: `純物理核心 [${coreText}] 卻首選魔攻命定武器「${A.getItemName(wod1)}」`
+        });
+      }
+      if (wodIsPureAd && hasApCore && !hasAdCore) {
+        issues.push({
+          type: '首選命定武器與流派屬性衝突',
+          target: `${champName} [${buildName}]`,
+          detail: `純魔攻核心 [${coreText}] 卻首選物攻命定武器「${A.getItemName(wod1)}」`
+        });
+      }
+      if (isPureOnHit && /Critical Strike/i.test(wodStats)) {
+        issues.push({
+          type: '首選命定武器與流派屬性衝突',
+          target: `${champName} [${buildName}]`,
+          detail: `純特效流 [${coreText}] 卻首選暴擊命定武器「${A.getItemName(wod1)}」`
+        });
+      }
+      for (const wid of wodPicks) {
+        if (!A.WOD_ITEM_REASONS[wid]) {
+          issues.push({
+            type: '命定武器缺少專屬評語',
+            target: `${champName} [${buildName}]`,
+            detail: `推薦的命定武器「${A.getItemName(wid)}」(${wid}) 未定義於 WOD_ITEM_REASONS`
+          });
+        }
       }
     }
 
