@@ -7717,7 +7717,7 @@
         goliath: ['tank', 'hp', 'melee'],
         courage_colossus: ['tank', 'cc', 'melee'],
         mystic_punch: ['melee', 'as', 'haste'],
-        back_to_basics: ['haste', 'ap', 'heal_shield'],
+        back_to_basics: ['universal', 'haste', 'ap', 'ad', 'heal_shield'],
         windspeakers: ['heal_shield'],
         group_hug: ['heal_shield'],
         master_duality: ['ap', 'ad', 'as', 'melee'],
@@ -8162,6 +8162,21 @@
         return { delta: totalDelta, matches, isOwned: false, summary };
       }
 
+      const WEAK_ARAM_ULT_CHAMPS = new Set([
+        'ryze', 'twisted_fate', 'taliyah', 'quinn', 'pantheon',
+        'akshan', 'caitlyn', 'kalista', 'bard', 'poppy', 'thresh', 'blitzcrank', 'rammus',
+        'ezreal', 'sivir', 'smolder', 'cassiopeia', 'graves', 'kai_sa', 'kog_maw', 'nunu_willump'
+      ]);
+
+      function isWeakAramUltChamp(champId, build) {
+        if (!WEAK_ARAM_ULT_CHAMPS.has(champId)) return false;
+        const tagStr = `${build?.styleTag || ''} ${build?.styleShort || ''} ${build?.label || ''}`.toLowerCase();
+        if (/ult|r-artillery|starfall|snowball/.test(tagStr)) return false;
+        if (champId === 'kog_maw' && (build?.styleTone === 'ap' || (build?.core || []).includes('malignance'))) return false;
+        if (champId === 'nunu_willump' && (build?.styleTone === 'ap' || (build?.core || []).includes('malignance'))) return false;
+        return true;
+      }
+
       function getBuildCoreAp(build) {
         const core = (build && build.core) || [];
         let total = 0;
@@ -8417,7 +8432,11 @@
           arcane_axiom: zh
             ? `直接強化${rSk}傷害並於參與擊殺時返還冷卻，讓${cName}團戰收割時能頻繁連開大絕。`
             : `Boosts ${cName}’s ${rSk} damage and refunds cooldown on takedowns for chained ultimates.`,
-          back_to_basics: build.styleTone === 'support'
+          back_to_basics: isWeakAramUltChamp(champ.id, build)
+            ? (zh
+              ? `${cName}的${rSk}在單中橋上實戰效益偏低，直接封印大絕換取 +35% 基礎技能傷害／治癒護盾與 70 技能疾速，讓主點${maxSk}徹底質變，屬於 S+ 必拿神卡。`
+              : `${cName}’s ${rSk} has low impact on Howling Abyss — sealing it for +35% Ability Damage/Heal/Shield and 70 Haste supercharges ${maxSk} into an S+ must-pick.`)
+            : build.styleTone === 'support'
             ? (zh
               ? `封印大絕換取 +35% 治療護盾與 70 技能疾速，讓${cName}靠高頻基礎保排技撐起全隊續戰。`
               : `Seals ultimate for +35% Healing/Shielding and 70 Haste, supercharging ${cName}’s basic peel spells.`)
@@ -8822,6 +8841,9 @@
           }
           if (augId === 'transmute_prismatic') baseScore = 64;
           baseScore = Math.max(18, Math.min(71, baseScore));
+          if (augId === 'back_to_basics' && isWeakAramUltChamp(champ.id, build)) {
+            baseScore = 95;
+          }
         }
 
         const rawScore = baseScore + combo.delta;
@@ -9577,10 +9599,13 @@
           const ev = evaluateAugmentForBuild(id, champ, activeBuild, picked);
           const cur = curatedMap.get(id) || null;
           const styleBonus = getPlaystyleStyleBonus(id, activeBuild);
+          const weakUltBonus = isWeakAramUltChamp(champ.id, activeBuild)
+            ? (id === 'back_to_basics' ? 52 : (['ultimate_revolution', 'ultimate_recursion', 'arcane_axiom', 'jeweled_bracelet'].includes(id) ? -14 : 0))
+            : 0;
           const curBoost = cur ? (cur.grade.startsWith('S+') ? 10 : cur.grade.startsWith('S') ? 6 : 3) : 0;
-          const rankScore = (ev ? ev.rawScore : 0) + styleBonus + curBoost;
+          const rankScore = (ev ? ev.rawScore : 0) + styleBonus + curBoost + weakUltBonus;
           const effectiveScore = Math.max(5, Math.min(100, rankScore));
-          const displayGrade = (cur && styleBonus > -12) ? cur.grade : scoreToGradeCode(effectiveScore);
+          const displayGrade = (cur && (styleBonus + weakUltBonus) > -12) ? cur.grade : scoreToGradeCode(effectiveScore);
           return {
             id,
             ev,
