@@ -6761,6 +6761,11 @@
         return baseSkills;
       }
 
+      const HEARTSTEEL_ARAM_TITANS = new Set([
+        'sion', 'cho_gath', 'dr_mundo', 'tahm_kench', 'sett', 'shen', 'skarner', 'zac',
+        'sejuani', 'maokai', 'amumu', 'poppy', 'braum', 'leona', 'nautilus', 'rell', 'alistar', 'malphite'
+      ]);
+
       function estimatePlaystyleWinRate(entry, champ, isAram, baseWr, isPrimary, altOrderIdx) {
         if (isPrimary) {
           const wr = Math.max(40, Math.min(62, Math.round(baseWr * 10) / 10));
@@ -6772,22 +6777,24 @@
         let delta = -0.9 - (altOrderIdx * 0.35);
 
         if (isAram) {
-          // Iconic ARAM overperformers that genuinely beat or rival default builds on the bridge
+          // Iconic ARAM: Mayhem overperformers that genuinely beat or rival default builds on the bridge
           if (entry.aramSpecial) {
             if (champ.id === 'kha_zix') delta = 0.8;
             else if (champ.id === 'maokai') delta = -0.4;
             else if (champ.id === 'trundle') delta = -0.7;
             else delta = -2.2 - (altOrderIdx * 0.2);
           } else {
-            if (core.has('heartsteel') && (champ.archKey === 'vanguard_tank' || champ.archKey === 'juggernaut' || champ.archKey === 'engage_sup')) delta += 1.4;
+            if (core.has('heartsteel') && HEARTSTEEL_ARAM_TITANS.has(champ.id)) delta += 1.4;
+            if (champ.id === 'malphite' && entry.styleTone === 'tank') delta += 2.2;
+            if (champ.id === 'rammus' && prof === 'tank_anti_ad') delta = 1.4;
             if (core.has('warmogs') && champ.id === 'soraka') delta += 1.8;
-            if (core.has('malignance') && (champ.id === 'malphite' || champ.id === 'lux' || champ.id === 'teemo')) delta += 1.2;
-            if ((core.has('blackfire') && core.has('liandrys')) && (champ.archKey === 'dot_battlemage' || champ.archKey === 'artillery_mage' || champ.id === 'miss_fortune' || champ.id === 'nasus')) delta += 1.1;
-            if (/full_ap_poke|w-poke/.test(prof + ' ' + tagStr) && (champ.id === 'kai_sa' || champ.id === 'kog_maw')) delta += 1.0;
+            if (core.has('malignance') && (champ.id === 'lux' || champ.id === 'teemo')) delta += 1.2;
+            if ((core.has('blackfire') && core.has('liandrys')) && (champ.archKey === 'dot_battlemage' || champ.archKey === 'artillery_mage' || champ.id === 'miss_fortune')) delta += 1.1;
+            if (/full_ap_poke|w-poke/.test(prof + ' ' + tagStr) && champ.id === 'kai_sa') delta += 1.0;
             if (prof === 'full_ad_lethality' && (champ.id === 'varus' || champ.id === 'jinx' || champ.id === 'caitlyn' || champ.id === 'sivir')) delta += 0.9;
             if (prof === 'enchanter_ardent' || prof === 'utility_support') delta = Math.max(delta, -0.6);
             if (prof === 'enchanter_warden') delta = Math.max(delta, -1.1);
-            if (prof === 'tank_anti_ad' || prof === 'tank_anti_ap') delta = Math.min(delta, -1.0);
+            if ((prof === 'tank_anti_ad' && champ.id !== 'rammus') || prof === 'tank_anti_ap') delta = Math.min(delta, -1.0);
           }
         } else {
           // Summoner's Rift: primary meta is usually highest WR; bespoke alt builds stay close behind
@@ -6848,7 +6855,7 @@
         const combinedSpecs = [...aramSpecialList, ...customList, ...dedupedAlts];
 
         const seenCores = new Set([(primaryEntry.core || []).join('|')]);
-        const seenShorts = new Set([primaryEntry.styleShort]);
+        const seenShorts = new Set([primaryEntry.styleShort, tr(primaryEntry.styleShort)]);
         const altEntries = [];
 
         const isSupportArch = activeArchKey === 'enchanter_sup' || activeArchKey === 'engage_sup';
@@ -6911,10 +6918,13 @@
             aramSpecial: Boolean(spec.aramSpecial),
             _profile: spec.profile
           }, champ, tone, isAram, activeLane);
+          if (seenShorts.has(entry.styleShort) || seenShorts.has(tr(entry.styleShort))) continue;
           Object.assign(entry, estimatePlaystyleWinRate(entry, champ, isAram, baseWr, false, altEntries.length));
 
           seenCores.add(coreSig);
           seenShorts.add(styleShort);
+          seenShorts.add(entry.styleShort);
+          seenShorts.add(tr(entry.styleShort));
           altEntries.push(entry);
         }
 
